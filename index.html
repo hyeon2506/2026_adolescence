@@ -237,12 +237,12 @@ body {
 .table-scroll{overflow-x:auto;}
 .table-header{
   display:grid;
-  grid-template-columns:52px 32px 48px repeat(2, 1fr) 110px 40px;
+  grid-template-columns:52px 32px 48px repeat(2, 1fr) 100px 38px 52px;
   background: rgba(13, 21, 39, 0.8);
   padding: 14px 8px;
   gap: 4px;
   align-items: center;
-  min-width: 680px;
+  min-width: 720px;
   border-bottom: 1px solid var(--border-aurora);
 }
 .th{font-size:11px;font-weight:700;color:var(--aurora-cyan);text-align:center;letter-spacing:1px;}
@@ -261,12 +261,12 @@ body {
 
 .row{
   display:grid;
-  grid-template-columns:52px 32px 48px repeat(2, 1fr) 110px 40px;
+  grid-template-columns:52px 32px 48px repeat(2, 1fr) 100px 38px 52px;
   padding: 10px 8px;
   gap: 4px;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   align-items: center;
-  min-width: 680px;
+  min-width: 720px;
   background: transparent;
   transition: background 0.2s;
 }
@@ -550,6 +550,62 @@ body {
   opacity: 0.8;
   margin-top: 2px;
 }
+
+/* 미수표 입력 칸 */
+.unstamped-input {
+  width: 100%;
+  font-size: 11px;
+  padding: 6px 2px;
+  border: 1px solid var(--border-pink);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--aurora-pink);
+  text-align: center;
+  font-weight: 700;
+}
+.unstamped-input:focus {
+  outline: none;
+  border-color: var(--aurora-cyan);
+  box-shadow: 0 0 8px rgba(99, 179, 237, 0.5);
+}
+
+/* 총 도장 갯수 박스 (CASTING SETTLEMENT 상단) */
+.stamp-total-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.stamp-total-card {
+  min-width: 240px;
+  background: linear-gradient(135deg, rgba(255, 126, 189, 0.28) 0%, rgba(99, 179, 237, 0.28) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-pink);
+  border-radius: 12px;
+  color: #ffffff;
+  padding: 14px 20px;
+  text-align: center;
+  box-shadow: 0 0 18px rgba(255, 126, 189, 0.25);
+}
+.stamp-total-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--aurora-pink);
+  margin-bottom: 4px;
+}
+.stamp-total-value {
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 126, 189, 0.45);
+}
+.stamp-total-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
 </style>
 </head>
 <body>
@@ -617,7 +673,7 @@ body {
       <div class="table-header">
         <div class="th">날짜</div><div class="th">요일</div><div class="th">시간</div>
         <div class="th">A</div><div class="th">B</div>
-        <div class="th">좌석</div><div class="th">복사</div>
+        <div class="th">좌석</div><div class="th">복사</div><div class="th">미수표</div>
       </div>
 
       <div class="month-divider">2026년 11월</div>
@@ -631,6 +687,7 @@ body {
   <div class="cell"><span class="actor-badge">☂️ 김시유<span style="font-size: 0.7em; font-weight: normal;"> 첫공</span></span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.10 (화) 20:00 -->
@@ -642,6 +699,7 @@ body {
   <div class="cell"><span class="actor-badge">☂️ 이서영<span style="font-size: 0.7em; font-weight: normal;"> 첫공</span></span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.11 (수) 20:00 -->
@@ -653,6 +711,7 @@ body {
   <div class="cell"><span class="actor-badge">☂️ 전하영<span style="font-size: 0.7em; font-weight: normal;"> 첫공</span></span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.12 (목) 20:00 -->
@@ -664,6 +723,7 @@ body {
   <div class="cell"><span class="actor-badge">☂️ 김찰리<span style="font-size: 0.7em; font-weight: normal;"> 첫공</span></span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.13 (금) 20:00 -->
@@ -675,6 +735,7 @@ body {
   <div class="cell"><span class="actor-badge">☂️ 동현<span style="font-size: 0.7em; font-weight: normal;"> 첫공</span></span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.14 (토) 15:00 -->
@@ -686,6 +747,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.14 (토) 19:00 -->
@@ -697,6 +759,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.15 (일) 14:00 -->
@@ -708,6 +771,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.15 (일) 18:00 -->
@@ -719,6 +783,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.17 (화) 20:00 -->
@@ -730,6 +795,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.18 (수) 16:00 -->
@@ -741,6 +807,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.18 (수) 20:00 -->
@@ -752,6 +819,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.19 (목) 20:00 -->
@@ -763,6 +831,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.20 (금) 20:00 -->
@@ -774,6 +843,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.21 (토) 15:00 -->
@@ -785,6 +855,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.21 (토) 19:00 -->
@@ -796,6 +867,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.22 (일) 14:00 -->
@@ -807,6 +879,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.22 (일) 18:00 -->
@@ -818,6 +891,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.24 (화) 20:00 -->
@@ -829,6 +903,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.25 (수) 16:00 -->
@@ -840,6 +915,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.25 (수) 20:00 -->
@@ -851,6 +927,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.26 (목) 20:00 -->
@@ -862,6 +939,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.27 (금) 20:00 -->
@@ -873,6 +951,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.28 (토) 15:00 -->
@@ -884,6 +963,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.28 (토) 19:00 -->
@@ -895,6 +975,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.29 (일) 14:00 -->
@@ -906,6 +987,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 11.29 (일) 18:00 -->
@@ -917,6 +999,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
       <div class="month-divider">2026년 12월</div>
@@ -930,6 +1013,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 		
 <!-- 12/2 (수) 16:00 -->
@@ -941,6 +1025,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/2 (수) 20:00 -->
@@ -952,6 +1037,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/3 (목) 20:00 -->
@@ -963,6 +1049,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/4 (금) 20:00 -->
@@ -974,6 +1061,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/5 (토) 15:00 -->
@@ -985,6 +1073,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/5 (토) 19:00 -->
@@ -996,6 +1085,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/6 (일) 14:00 -->
@@ -1007,6 +1097,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/6 (일) 18:00 -->
@@ -1018,6 +1109,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/7 (월) - 공연없음 -->
@@ -1031,6 +1123,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/9 (수) 16:00 -->
@@ -1042,6 +1135,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/9 (수) 20:00 -->
@@ -1053,6 +1147,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/10 (목) 20:00 -->
@@ -1064,6 +1159,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/11 (금) 16:00 -->
@@ -1075,6 +1171,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/11 (금) 20:00 -->
@@ -1086,6 +1183,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/12 (토) 15:00 -->
@@ -1097,6 +1195,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/12 (토) 19:00 -->
@@ -1108,6 +1207,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/13 (일) 14:00 -->
@@ -1119,6 +1219,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/13 (일) 18:00 -->
@@ -1130,6 +1231,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/14 (월) - 공연없음 -->
@@ -1143,6 +1245,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/16 (수) 16:00 -->
@@ -1154,6 +1257,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/16 (수) 20:00 -->
@@ -1165,6 +1269,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/17 (목) 20:00 -->
@@ -1176,6 +1281,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/18 (금) 20:00 -->
@@ -1187,6 +1293,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/19 (토) 15:00 -->
@@ -1198,6 +1305,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/19 (토) 19:00 -->
@@ -1209,6 +1317,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/20 (일) 14:00 -->
@@ -1220,6 +1329,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/20 (일) 18:00 -->
@@ -1231,6 +1341,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/22 (화) 20:00 -->
@@ -1242,6 +1353,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/23 (수) 16:00 -->
@@ -1253,6 +1365,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/23 (수) 20:00 -->
@@ -1264,6 +1377,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/24 (목) 20:00 -->
@@ -1275,6 +1389,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/25 (금) 14:00 -->
@@ -1286,6 +1401,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/25 (금) 18:00 -->
@@ -1297,6 +1413,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/26 (토) 15:00 -->
@@ -1308,6 +1425,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/26 (토) 19:00 -->
@@ -1319,6 +1437,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/27 (일) 14:00 -->
@@ -1330,6 +1449,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/27 (일) 18:00 -->
@@ -1341,6 +1461,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/28 (월) - 공연없음 -->
@@ -1354,6 +1475,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/30 (수) 16:00 -->
@@ -1365,6 +1487,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/30 (수) 20:00 -->
@@ -1376,6 +1499,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 12/31 (목) 20:00 -->
@@ -1387,6 +1511,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 		
       <div class="month-divider">2027년 1월</div>
@@ -1400,6 +1525,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1/1 (금) 18:00 -->
@@ -1411,6 +1537,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1/2 (토) 15:00 -->
@@ -1422,6 +1549,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1/2 (토) 19:00 -->
@@ -1433,6 +1561,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1/3 (일) 14:00 -->
@@ -1444,6 +1573,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1/3 (일) 18:00 -->
@@ -1455,6 +1585,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1/4 (월) - 공연없음 -->
@@ -1468,6 +1599,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1/6 (수) 16:00 -->
@@ -1479,6 +1611,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1/6 (수) 20:00 -->
@@ -1490,6 +1623,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1/7 (목) 20:00 -->
@@ -1501,6 +1635,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1/8 (금) 20:00 -->
@@ -1512,6 +1647,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 		
 <!-- 1/8 (금) 20:00 -->
@@ -1523,6 +1659,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1/9 (토) 15:00 -->
@@ -1534,6 +1671,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1/9 (토) 19:00 -->
@@ -1545,6 +1683,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1/10 (일) 14:00 -->
@@ -1556,6 +1695,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1/10 (일) 18:00 -->
@@ -1567,6 +1707,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>		
 
 <!-- 1.12 (화) 20:00 -->
@@ -1578,6 +1719,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.13 (수) 16:00 -->
@@ -1589,6 +1731,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.13 (수) 20:00 -->
@@ -1600,6 +1743,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.14 (목) 20:00 -->
@@ -1611,6 +1755,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.15 (금) 16:00 -->
@@ -1622,6 +1767,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.15 (금) 20:00 -->
@@ -1633,6 +1779,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.16 (토) 15:00 -->
@@ -1644,6 +1791,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.16 (토) 19:00 -->
@@ -1655,6 +1803,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.17 (일) 14:00 -->
@@ -1666,6 +1815,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.17 (일) 18:00 -->
@@ -1677,6 +1827,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.19 (화) 20:00 -->
@@ -1688,6 +1839,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.20 (수) 16:00 -->
@@ -1699,6 +1851,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.20 (수) 20:00 -->
@@ -1710,6 +1863,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.21 (목) 20:00 -->
@@ -1721,6 +1875,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.22 (금) 16:00 -->
@@ -1732,6 +1887,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.22 (금) 20:00 -->
@@ -1743,6 +1899,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.23 (토) 15:00 -->
@@ -1754,6 +1911,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.23 (토) 19:00 -->
@@ -1765,6 +1923,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.24 (일) 14:00 -->
@@ -1776,6 +1935,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.24 (일) 18:00 -->
@@ -1787,6 +1947,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.26 (화) 20:00 -->
@@ -1798,6 +1959,7 @@ body {
   <div class="cell"><span class="actor-badge">김시유</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.27 (수) 16:00 -->
@@ -1809,6 +1971,7 @@ body {
   <div class="cell"><span class="actor-badge">김찰리</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.27 (수) 20:00 -->
@@ -1820,6 +1983,7 @@ body {
   <div class="cell"><span class="actor-badge">전하영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.28 (목) 20:00 -->
@@ -1831,6 +1995,7 @@ body {
   <div class="cell"><span class="actor-badge">이서영</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.29 (금) 16:00 -->
@@ -1842,6 +2007,7 @@ body {
   <div class="cell"><span class="actor-badge">동현</span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.29 (금) 20:00 -->
@@ -1853,6 +2019,7 @@ body {
   <div class="cell"><span class="actor-badge">☂️ 김시유<span style="font-size: 0.7em; font-weight: normal;">막공</span></span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.30 (토) 15:00 -->
@@ -1864,6 +2031,7 @@ body {
   <div class="cell"><span class="actor-badge">☂️ 동현<span style="font-size: 0.7em; font-weight: normal;"> 막공</span></span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.30 (토) 19:00 -->
@@ -1875,6 +2043,7 @@ body {
   <div class="cell"><span class="actor-badge">☂️ 김찰리<span style="font-size: 0.7em; font-weight: normal;"> 막공</span></span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.31 (일) 14:00 -->
@@ -1886,6 +2055,7 @@ body {
   <div class="cell"><span class="actor-badge">☂️ 이서영<span style="font-size: 0.7em; font-weight: normal;"> 막공</span></span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
 <!-- 1.31 (일) 18:00 -->
@@ -1897,12 +2067,25 @@ body {
   <div class="cell"><span class="actor-badge">☂️ 전하영<span style="font-size: 0.7em; font-weight: normal;"> 막공</span></span></div>
   <div class="cell"><input class="seat-input" placeholder=" " oninput="updateAllSeats()"></div>
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
+  <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
   </div>
   
+  <!-- 도장 섹션 -->
+  <div class="settle-wrap">
+    <div class="legend-title">STEMP ACCOUNTS</div>
+    <div class="stamp-total-box">
+      <div class="stamp-total-card">
+        <div class="stamp-total-label">총 도장 갯수</div>
+        <div class="stamp-total-value"><span id="total-stamp-count">0</span>개</div>
+        <div class="stamp-total-sub">(좌석 입력 <span id="seated-stamp-count">0</span> + 미수표 <span id="unstamped-stamp-count">0</span>)</div>
+      </div>
+    </div>
+  </div>
+
   <!-- 정산 섹션 -->
   <div class="settle-wrap">
-    <div class="legend-title">CASTING SETTLEMENT</div>
+    <div class="legend-title">CASTING ACCOUNTS</div>
     <div class="counting-section">
       
       <div class="role-grid">
@@ -2279,11 +2462,47 @@ function updateCastingCounts() {
   if (totalLblEl) totalLblEl.innerText = `/ ${totalSchedules}회`;
 }
 
-// 자동 저장 함수 (입력값 전체를 배열로 로컬 스토리지에 기록)
+// 총 도장 갯수 계산 함수 (좌석 입력 공연 수 + 미수표 입력 합계)
+function updateTotalStamps() {
+  const seatInputs = document.querySelectorAll('.seat-input');
+  const unstampedInputs = document.querySelectorAll('.unstamped-input');
+
+  let seatedCount = 0;
+  seatInputs.forEach(input => {
+    if (input.value.trim() !== '') {
+      seatedCount += 1;
+    }
+  });
+
+  let unstampedCount = 0;
+  unstampedInputs.forEach(input => {
+    const val = parseInt(input.value, 10);
+    if (!isNaN(val) && val > 0) {
+      unstampedCount += val;
+    }
+  });
+
+  const totalStamps = seatedCount + unstampedCount;
+
+  const totalEl = document.getElementById('total-stamp-count');
+  const seatedEl = document.getElementById('seated-stamp-count');
+  const unstampedEl = document.getElementById('unstamped-stamp-count');
+
+  if (totalEl) totalEl.innerText = totalStamps;
+  if (seatedEl) seatedEl.innerText = seatedCount;
+  if (unstampedEl) unstampedEl.innerText = unstampedCount;
+}
+
+// 자동 저장 함수 (좌석 입력값 + 미수표 입력값 로컬 스토리지에 기록)
 function autoSaveData() {
   const inputs = document.querySelectorAll('.seat-input');
-  const inputValues = Array.from(inputs).map(input => input.value);
-  localStorage.setItem('puberty_seat_backup_v2', JSON.stringify(inputValues));
+  const unstampedInputs = document.querySelectorAll('.unstamped-input');
+
+  const backupPayload = {
+    seats: Array.from(inputs).map(input => input.value),
+    unstamped: Array.from(unstampedInputs).map(input => input.value)
+  };
+  localStorage.setItem('puberty_seat_backup_v3', JSON.stringify(backupPayload));
 }
 
 // 페이지가 로드될 때 실행되는 통합 메인 로직
@@ -2291,16 +2510,32 @@ document.addEventListener('DOMContentLoaded', () => {
   renderSectionalSeatMap();
 
   const inputs = document.querySelectorAll('.seat-input');
+  const unstampedInputs = document.querySelectorAll('.unstamped-input');
 
-  // 1. 로컬 스토리지에 저장된 데이터 불러와서 input에 채워넣기
-const savedString = localStorage.getItem('puberty_seat_backup_v2'); // 충돌 방지를 위해 키 이름 변경
+  // 1. 로컬 스토리지에 저장된 데이터 불러와서 input에 채워넣기 (v3 및 이전 버전 호환)
+  const savedString = localStorage.getItem('puberty_seat_backup_v3') || localStorage.getItem('puberty_seat_backup_v2');
   if (savedString) {
     try {
-      const inputValues = JSON.parse(savedString);
-      if (Array.isArray(inputValues)) {
+      const parsed = JSON.parse(savedString);
+      if (parsed && !Array.isArray(parsed) && typeof parsed === 'object') {
+        if (Array.isArray(parsed.seats)) {
+          inputs.forEach((input, index) => {
+            if (typeof parsed.seats[index] === 'string') {
+              input.value = parsed.seats[index];
+            }
+          });
+        }
+        if (Array.isArray(parsed.unstamped)) {
+          unstampedInputs.forEach((input, index) => {
+            if (parsed.unstamped[index] !== undefined && parsed.unstamped[index] !== null) {
+              input.value = parsed.unstamped[index];
+            }
+          });
+        }
+      } else if (Array.isArray(parsed)) {
         inputs.forEach((input, index) => {
-          if (typeof inputValues[index] === 'string') {
-            input.value = inputValues[index];
+          if (typeof parsed[index] === 'string') {
+            input.value = parsed[index];
           }
         });
       }
@@ -2312,23 +2547,32 @@ const savedString = localStorage.getItem('puberty_seat_backup_v2'); // 충돌 �
   // 2. 초기 화면 갱신 및 정산
   updateAllSeats();
   updateCastingCounts();
+  updateTotalStamps();
 
-  // 3. input 값이 바뀔 때마다 실시간 자동 저장 및 화면 업데이트
+  // 3. 좌석 및 미수표 input 값이 바뀔 때마다 실시간 자동 저장 및 화면 업데이트
   inputs.forEach(input => {
     input.addEventListener('input', () => {
       autoSaveData();
       updateAllSeats();
       updateCastingCounts();
+      updateTotalStamps();
     });
   });
 
-// 4. 내보내기 버튼 이벤트
+  unstampedInputs.forEach(input => {
+    input.addEventListener('input', () => {
+      autoSaveData();
+      updateTotalStamps();
+    });
+  });
+
+  // 4. 내보내기 버튼 이벤트
   const btnExport = document.getElementById('btn-export');
   if (btnExport) {
     btnExport.addEventListener('click', () => {
-      autoSaveData(); // 최신 상태로 동기화
-      const jsonString = localStorage.getItem('puberty_seat_backup_v2');
-      
+      autoSaveData();
+      const jsonString = localStorage.getItem('puberty_seat_backup_v3');
+
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(jsonString);
       const downloadAnchor = document.createElement('a');
       downloadAnchor.setAttribute("href", dataStr);
@@ -2337,11 +2581,11 @@ const savedString = localStorage.getItem('puberty_seat_backup_v2'); // 충돌 �
       downloadAnchor.click();
       downloadAnchor.remove();
 
-      alert('좌석 정보가 파일로 다운로드되었습니다.');
+      alert('좌석 및 미수표 정보가 파일로 다운로드되었습니다.');
     });
   }
 
-  // 5. 가져오기 버튼 이벤트 (오류 없이 안전하게 호환되는 버전)
+  // 5. 가져오기 버튼 이벤트 (신규/구버전 백업 파일 모두 호환)
   const btnImport = document.getElementById('btn-import');
   if (btnImport) {
     btnImport.addEventListener('click', () => {
@@ -2357,20 +2601,33 @@ const savedString = localStorage.getItem('puberty_seat_backup_v2'); // 충돌 �
         reader.onload = (event) => {
           try {
             const fileData = JSON.parse(event.target.result);
-            
+
             // 모든 입력창 초기화
             inputs.forEach(input => input.value = '');
+            unstampedInputs.forEach(input => input.value = '');
 
-            // 파일 데이터가 객체 배열 형태인 경우 (구버전 호환)
-            if (Array.isArray(fileData) && typeof fileData[0] === 'object' && fileData[0] !== null) {
+            if (fileData && !Array.isArray(fileData) && typeof fileData === 'object') {
+              if (Array.isArray(fileData.seats)) {
+                inputs.forEach((input, index) => {
+                  if (fileData.seats[index] !== undefined) {
+                    input.value = fileData.seats[index];
+                  }
+                });
+              }
+              if (Array.isArray(fileData.unstamped)) {
+                unstampedInputs.forEach((input, index) => {
+                  if (fileData.unstamped[index] !== undefined) {
+                    input.value = fileData.unstamped[index];
+                  }
+                });
+              }
+            } else if (Array.isArray(fileData) && typeof fileData[0] === 'object' && fileData[0] !== null) {
               fileData.forEach(item => {
                 if (item.index !== undefined && inputs[item.index] !== undefined) {
                   inputs[item.index].value = item.value || '';
                 }
               });
-            } 
-            // 파일 데이터가 단순 문자열 배열 형태인 경우 (신버전)
-            else if (Array.isArray(fileData)) {
+            } else if (Array.isArray(fileData)) {
               inputs.forEach((input, index) => {
                 if (fileData[index] !== undefined) {
                   input.value = fileData[index];
@@ -2378,9 +2635,10 @@ const savedString = localStorage.getItem('puberty_seat_backup_v2'); // 충돌 �
               });
             }
 
-            autoSaveData(); // 최신 저장소에 반영
+            autoSaveData();
             updateAllSeats();
             updateCastingCounts();
+            updateTotalStamps();
             alert('백업 파일에서 데이터를 성공적으로 불러왔습니다.');
           } catch (err) {
             console.error(err);
