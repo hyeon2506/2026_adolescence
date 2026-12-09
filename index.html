@@ -606,6 +606,396 @@ body {
   margin-top: 4px;
 }
 
+
+/* 메인 시트 탭 */
+.sheet-tabs-wrap {
+  max-width: 980px;
+  margin: 20px auto 0;
+  padding: 0 16px;
+}
+.sheet-tabs {
+  display: flex;
+  gap: 8px;
+  background: rgba(13, 21, 39, 0.55);
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--border-aurora);
+  backdrop-filter: blur(12px);
+  overflow-x: auto;
+}
+.sheet-tab {
+  flex: 1;
+  min-width: 110px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+.sheet-tab:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.sheet-tab.active {
+  background: linear-gradient(135deg, var(--aurora-blue) 0%, var(--aurora-pink) 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 15px rgba(255, 126, 189, 0.35);
+}
+
+/* 월별 서브 시트 탭 & 일괄 접기 버튼 */
+.sub-toolbar {
+  max-width: 980px;
+  margin: 16px auto 12px;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.month-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.month-tab {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 20px;
+  border: 1px solid var(--border-aurora);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.month-tab:hover {
+  border-color: var(--aurora-cyan);
+  color: #ffffff;
+}
+.month-tab.active {
+  background: var(--aurora-cyan);
+  color: #0d1527;
+  border-color: var(--aurora-cyan);
+  box-shadow: 0 0 12px rgba(99, 179, 237, 0.45);
+}
+.fold-controls {
+  display: flex;
+  gap: 6px;
+}
+.btn-mini {
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-mini:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+/* 접어두기(아코디언) 공통 스타일 */
+.accordion-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: rgba(13, 21, 39, 0.65);
+  border: 1px solid var(--border-aurora);
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(10px);
+}
+.accordion-header:hover {
+  border-color: var(--aurora-pink);
+  background: rgba(13, 21, 39, 0.8);
+}
+.accordion-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.accordion-title {
+  font-family: 'Noto Sans KR', 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--aurora-pink);
+  text-shadow: 0 0 8px rgba(255, 126, 189, 0.35);
+}
+.accordion-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.fold-arrow {
+  font-size: 12px;
+  color: var(--aurora-cyan);
+  transition: transform 0.25s ease;
+}
+.fold-arrow.rotated {
+  transform: rotate(-90deg);
+}
+.accordion-body {
+  margin-top: 10px;
+  transition: all 0.25s ease;
+}
+.accordion-body.collapsed {
+  display: none;
+}
+
+/* 월별 구분선 클릭 접기/펴기 */
+.month-divider {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+.month-divider:hover {
+  background: rgba(255, 142, 180, 0.2);
+}
+.month-divider-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.month-badge {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--aurora-cyan);
+  background: rgba(13, 21, 39, 0.5);
+  padding: 2px 8px;
+  border-radius: 10px;
+  letter-spacing: 0;
+}
+.row.month-folded,
+.row.month-tab-hidden,
+.month-divider.month-tab-hidden {
+  display: none !important;
+}
+.sheet-panel.sheet-hidden {
+  display: none !important;
+}
+
+/* 도장 혜택 / 할인권 카드 스타일 */
+.reward-role-card {
+  margin-top: 16px;
+}
+.reward-summary-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.reward-stat-box {
+  flex: 1;
+  min-width: 110px;
+  background: var(--bg-card-sub);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 12px 10px;
+  text-align: center;
+}
+.reward-stat-box.highlight-pink {
+  border-color: var(--border-pink);
+  background: rgba(255, 126, 189, 0.12);
+}
+.reward-stat-box.highlight-cyan {
+  border-color: var(--border-aurora);
+  background: rgba(99, 179, 237, 0.12);
+}
+.reward-stat-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.reward-stat-num {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+.reward-stat-box.highlight-pink .reward-stat-num {
+  color: var(--aurora-pink);
+  text-shadow: 0 0 8px rgba(255, 126, 189, 0.4);
+}
+.reward-stat-box.highlight-cyan .reward-stat-num {
+  color: var(--aurora-cyan);
+  text-shadow: 0 0 8px rgba(99, 179, 237, 0.4);
+}
+.reward-stat-desc {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.coupon-filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.coupon-tabs {
+  display: flex;
+  gap: 6px;
+}
+.coupon-tab-btn {
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 16px;
+  border: 1px solid var(--border-aurora);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.coupon-tab-btn:hover {
+  color: #ffffff;
+  border-color: var(--aurora-pink);
+}
+.coupon-tab-btn.active {
+  background: linear-gradient(135deg, var(--aurora-blue) 0%, var(--aurora-pink) 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 0 10px rgba(255, 126, 189, 0.35);
+}
+.coupon-rule-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.coupon-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.coupon-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 20px 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 8px;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+}
+.coupon-ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(13, 21, 39, 0.55);
+  border: 1px solid var(--border-pink);
+  transition: all 0.25s ease;
+  position: relative;
+}
+.coupon-ticket.type-polaroid {
+  border-color: var(--border-aurora);
+}
+.coupon-ticket.used {
+  opacity: 0.55;
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.coupon-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.coupon-badge {
+  display: inline-block;
+  width: fit-content;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 126, 189, 0.2);
+  color: var(--aurora-pink);
+}
+.coupon-ticket.type-polaroid .coupon-badge {
+  background: rgba(99, 179, 237, 0.2);
+  color: var(--aurora-cyan);
+}
+.coupon-ticket.used .coupon-badge {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+}
+.coupon-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.coupon-ticket.used .coupon-name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+.coupon-meta {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.coupon-use-btn {
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 8px;
+  border: 1px solid var(--aurora-pink);
+  background: rgba(255, 126, 189, 0.2);
+  color: #ffffff;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.coupon-ticket.type-polaroid .coupon-use-btn {
+  border-color: var(--aurora-cyan);
+  background: rgba(99, 179, 237, 0.2);
+}
+.coupon-use-btn:hover {
+  background: var(--aurora-pink);
+  color: #0d1527;
+}
+.coupon-ticket.type-polaroid .coupon-use-btn:hover {
+  background: var(--aurora-cyan);
+  color: #0d1527;
+}
+.coupon-ticket.used .coupon-use-btn {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+}
+.coupon-ticket.used .coupon-use-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
 </style>
 </head>
 <body>
@@ -634,9 +1024,30 @@ body {
     </div>
   </div>
 
-<!-- Cast Filter -->
-<div class="legend-title">CAST FILTER</div>
-<div class="legend-section">
+
+  <!-- 메인 시트(탭) 내비게이션 -->
+  <div class="sheet-tabs-wrap">
+    <div class="sheet-tabs" role="tablist">
+      <button class="sheet-tab active" data-sheet="all" onclick="switchMainSheet('all', this)">전체 한눈에 보기</button>
+      <button class="sheet-tab" data-sheet="schedule" onclick="switchMainSheet('schedule', this)">📅 공연 스케줄</button>
+      <button class="sheet-tab" data-sheet="settle" onclick="switchMainSheet('settle', this)">📊 도장·캐스팅 정산</button>
+      <button class="sheet-tab" data-sheet="seating" onclick="switchMainSheet('seating', this)">💺 좌석 배치도</button>
+    </div>
+  </div>
+
+  <!-- [시트 1] 공연 스케줄 & 캐스트 필터 -->
+  <div class="sheet-panel" data-sheet-panel="schedule">
+<!-- Cast Filter (접어두기 가능) -->
+<div class="accordion-wrap" style="margin-top: 24px;">
+  <div class="accordion-header" onclick="toggleSectionFold('cast-filter-body', 'cast-filter-arrow')">
+    <div class="accordion-title-group">
+      <span class="accordion-title">CAST FILTER</span>
+      <span class="accordion-hint" id="filter-summary-hint">배우별 필터 열기/접기</span>
+    </div>
+    <span class="fold-arrow" id="cast-filter-arrow">▼</span>
+  </div>
+  <div class="accordion-body" id="cast-filter-body">
+    <div class="legend-section">
   <div class="legend-grid">
     <div class="legend-group">
       <div class="legend-role">A</div>
@@ -661,13 +1072,30 @@ body {
   </div>
 </div>
 
-  <div class="filter-row-top">
+  
+  </div>
+</div>
+<div class="filter-row-top">
     <button class="btn-all active" id="btnAll" onclick="resetFilter()">전체 보기</button>
   </div>
   
   <div class="legend-title" id="countInfo">전체 공연 스케줄</div>
   
-  <!-- 스케줄 테이블 -->
+  
+  <!-- 월별 시트(서브 탭) & 일괄 접기/펴기 -->
+  <div class="sub-toolbar">
+    <div class="month-tabs">
+      <button class="month-tab active" data-month-tab="all" onclick="switchMonthTab('all', this)">전체 기간</button>
+      <button class="month-tab" data-month-tab="2026-11" onclick="switchMonthTab('2026-11', this)">2026년 11월</button>
+      <button class="month-tab" data-month-tab="2026-12" onclick="switchMonthTab('2026-12', this)">2026년 12월</button>
+      <button class="month-tab" data-month-tab="2027-01" onclick="switchMonthTab('2027-01', this)">2027년 1월</button>
+    </div>
+    <div class="fold-controls">
+      <button class="btn-mini" onclick="setAllMonthsFold(false)">모두 펼치기</button>
+      <button class="btn-mini" onclick="setAllMonthsFold(true)">모두 접기</button>
+    </div>
+  </div>
+<!-- 스케줄 테이블 -->
   <div class="table-wrap">
     <div class="table-scroll">
       <div class="table-header">
@@ -676,10 +1104,10 @@ body {
         <div class="th">좌석</div><div class="th">복사</div><div class="th">미수표</div>
       </div>
 
-      <div class="month-divider">2026년 11월</div>
+      <div class="month-divider" data-month="2026-11" onclick="toggleMonthFold('2026-11')"><div class="month-divider-left"><span>2026년 11월</span><span class="month-badge" id="month-count-2026-11"></span></div><span class="fold-arrow" id="month-arrow-2026-11">▼</span></div>
 
 <!-- 11.09 (월) 20:00 -->
-<div class="row" data-A="이승준" data-B="김시유">
+<div class="row" data-month="2026-11" data-A="이승준" data-B="김시유">
   <div class="cell date">11/9<br><span style="font-size: 0.7em; font-weight: normal;">쿠폰팩/<br>미공개엽서</span></div>
   <div class="cell day">월<br><span style="font-size: 0.7em; font-weight: normal;">프리뷰</span></div>
   <div class="cell time">20:00</div>
@@ -691,7 +1119,7 @@ body {
 </div>
 
 <!-- 11.10 (화) 20:00 -->
-<div class="row" data-A="송영미" data-B="이서영">
+<div class="row" data-month="2026-11" data-A="송영미" data-B="이서영">
   <div class="cell date">11/10<br><span style="font-size: 0.7em; font-weight: normal;">쿠폰팩/<br>미공개엽서</span></div>
   <div class="cell day">화<br><span style="font-size: 0.7em; font-weight: normal;">프리뷰</span></div>
   <div class="cell time">20:00</div>
@@ -703,7 +1131,7 @@ body {
 </div>
 
 <!-- 11.11 (수) 20:00 -->
-<div class="row" data-A="임찬민" data-B="전하영">
+<div class="row" data-month="2026-11" data-A="임찬민" data-B="전하영">
   <div class="cell date">11/11<br><span style="font-size: 0.7em; font-weight: normal;">쿠폰팩/<br>미공개엽서</span></div>
   <div class="cell day">수<br><span style="font-size: 0.7em; font-weight: normal;">프리뷰</span></div>
   <div class="cell time">20:00</div>
@@ -715,7 +1143,7 @@ body {
 </div>
 
 <!-- 11.12 (목) 20:00 -->
-<div class="row" data-A="김이담" data-B="김찰리">
+<div class="row" data-month="2026-11" data-A="김이담" data-B="김찰리">
   <div class="cell date">11/12<br><span style="font-size: 0.7em; font-weight: normal;">쿠폰팩/<br>미공개엽서</span></div>
   <div class="cell day">목<br><span style="font-size: 0.7em; font-weight: normal;">프리뷰</span></div>
   <div class="cell time">20:00</div>
@@ -727,7 +1155,7 @@ body {
 </div>
 
 <!-- 11.13 (금) 20:00 -->
-<div class="row" data-A="김담현" data-B="동현">
+<div class="row" data-month="2026-11" data-A="김담현" data-B="동현">
   <div class="cell date">11/13<br><span style="font-size: 0.7em; font-weight: normal;">쿠폰팩/<br>미공개엽서</span></div>
   <div class="cell day">금<br><span style="font-size: 0.7em; font-weight: normal;">프리뷰</span></div>
   <div class="cell time">20:00</div>
@@ -739,7 +1167,7 @@ body {
 </div>
 
 <!-- 11.14 (토) 15:00 -->
-<div class="row" data-A="송영미" data-B="전하영">
+<div class="row" data-month="2026-11" data-A="송영미" data-B="전하영">
   <div class="cell date">11/14<br><span style="font-size: 0.7em; font-weight: normal;">미공개엽서</span></div>
   <div class="cell day day-sat">토</div>
   <div class="cell time">15:00</div>
@@ -751,7 +1179,7 @@ body {
 </div>
 
 <!-- 11.14 (토) 19:00 -->
-<div class="row" data-A="임찬민" data-B="이서영">
+<div class="row" data-month="2026-11" data-A="임찬민" data-B="이서영">
   <div class="cell date">11/14<br><span style="font-size: 0.7em; font-weight: normal;">미공개엽서</span></div>
   <div class="cell day day-sat">토</div>
   <div class="cell time">19:00</div>
@@ -763,7 +1191,7 @@ body {
 </div>
 
 <!-- 11.15 (일) 14:00 -->
-<div class="row" data-A="김이담" data-B="김시유">
+<div class="row" data-month="2026-11" data-A="김이담" data-B="김시유">
   <div class="cell date">11/15<br><span style="font-size: 0.7em; font-weight: normal;">미공개엽서</span></div>
   <div class="cell day day-sun">일</div>
   <div class="cell time">14:00</div>
@@ -775,7 +1203,7 @@ body {
 </div>
 
 <!-- 11.15 (일) 18:00 -->
-<div class="row" data-A="이승준" data-B="동현">
+<div class="row" data-month="2026-11" data-A="이승준" data-B="동현">
   <div class="cell date">11/15<br><span style="font-size: 0.7em; font-weight: normal;">미공개엽서</span></div>
   <div class="cell day day-sun">일</div>
   <div class="cell time">18:00</div>
@@ -787,7 +1215,7 @@ body {
 </div>
 
 <!-- 11.17 (화) 20:00 -->
-<div class="row" data-A="송영미" data-B="이서영">
+<div class="row" data-month="2026-11" data-A="송영미" data-B="이서영">
   <div class="cell date">11/17<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이</span></div>
   <div class="cell day">화</div>
   <div class="cell time">20:00</div>
@@ -799,7 +1227,7 @@ body {
 </div>
 
 <!-- 11.18 (수) 16:00 -->
-<div class="row" data-A="송영미" data-B="전하영">
+<div class="row" data-month="2026-11" data-A="송영미" data-B="전하영">
   <div class="cell date">11/18<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이</span></div>
   <div class="cell day">수</div>
   <div class="cell time">16:00</div>
@@ -811,7 +1239,7 @@ body {
 </div>
 
 <!-- 11.18 (수) 20:00 -->
-<div class="row" data-A="김이담" data-B="동현">
+<div class="row" data-month="2026-11" data-A="김이담" data-B="동현">
   <div class="cell date">11/18<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이</span></div>
   <div class="cell day">수</div>
   <div class="cell time">20:00</div>
@@ -823,7 +1251,7 @@ body {
 </div>
 
 <!-- 11.19 (목) 20:00 -->
-<div class="row" data-A="임찬민" data-B="이서영">
+<div class="row" data-month="2026-11" data-A="임찬민" data-B="이서영">
   <div class="cell date">11/19<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이</span></div>
   <div class="cell day">목</div>
   <div class="cell time">20:00</div>
@@ -835,7 +1263,7 @@ body {
 </div>
 
 <!-- 11.20 (금) 20:00 -->
-<div class="row" data-A="이승준" data-B="김시유">
+<div class="row" data-month="2026-11" data-A="이승준" data-B="김시유">
   <div class="cell date">11/20<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이</span></div>
   <div class="cell day">금</div>
   <div class="cell time">20:00</div>
@@ -847,7 +1275,7 @@ body {
 </div>
 
 <!-- 11.21 (토) 15:00 -->
-<div class="row" data-A="임찬민" data-B="이서영">
+<div class="row" data-month="2026-11" data-A="임찬민" data-B="이서영">
   <div class="cell date">11/21<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이</span></div>
   <div class="cell day day-sat">토</div>
   <div class="cell time">15:00</div>
@@ -859,7 +1287,7 @@ body {
 </div>
 
 <!-- 11.21 (토) 19:00 -->
-<div class="row" data-A="김담현" data-B="김시유">
+<div class="row" data-month="2026-11" data-A="김담현" data-B="김시유">
   <div class="cell date">11/21<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이</span></div>
   <div class="cell day day-sat">토</div>
   <div class="cell time">19:00</div>
@@ -871,7 +1299,7 @@ body {
 </div>
 
 <!-- 11.22 (일) 14:00 -->
-<div class="row" data-A="송영미" data-B="전하영">
+<div class="row" data-month="2026-11" data-A="송영미" data-B="전하영">
   <div class="cell date">11/22<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이</span></div>
   <div class="cell day day-sun">일</div>
   <div class="cell time">14:00</div>
@@ -883,7 +1311,7 @@ body {
 </div>
 
 <!-- 11.22 (일) 18:00 -->
-<div class="row" data-A="이승준" data-B="김찰리">
+<div class="row" data-month="2026-11" data-A="이승준" data-B="김찰리">
   <div class="cell date">11/22<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이</span></div>
   <div class="cell day day-sun">일</div>
   <div class="cell time">18:00</div>
@@ -895,7 +1323,7 @@ body {
 </div>
 
 <!-- 11.24 (화) 20:00 -->
-<div class="row" data-A="김이담" data-B="동현">
+<div class="row" data-month="2026-11" data-A="김이담" data-B="동현">
   <div class="cell date">11/24<br><span style="font-size: 0.7em; font-weight: normal;">페어포카</span></div>
   <div class="cell day">화<br><span style="font-size: 0.7em; font-weight: normal;">앵콜데이</span></div>
   <div class="cell time">20:00</div>
@@ -907,7 +1335,7 @@ body {
 </div>
 
 <!-- 11.25 (수) 16:00 -->
-<div class="row" data-A="송영미" data-B="전하영">
+<div class="row" data-month="2026-11" data-A="송영미" data-B="전하영">
   <div class="cell date">11/25<br><span style="font-size: 0.7em; font-weight: normal;">페어포카</span></div>
   <div class="cell day">수<br><span style="font-size: 0.7em; font-weight: normal;">앵콜데이</span></div>
   <div class="cell time">16:00</div>
@@ -919,7 +1347,7 @@ body {
 </div>
 
 <!-- 11.25 (수) 20:00 -->
-<div class="row" data-A="김이담" data-B="김찰리">
+<div class="row" data-month="2026-11" data-A="김이담" data-B="김찰리">
   <div class="cell date">11/25<br><span style="font-size: 0.7em; font-weight: normal;">페어포카</span></div>
   <div class="cell day">수<br><span style="font-size: 0.7em; font-weight: normal;">앵콜데이</span></div>
   <div class="cell time">20:00</div>
@@ -931,7 +1359,7 @@ body {
 </div>
 
 <!-- 11.26 (목) 20:00 -->
-<div class="row" data-A="임찬민" data-B="전하영">
+<div class="row" data-month="2026-11" data-A="임찬민" data-B="전하영">
   <div class="cell date">11/26<br><span style="font-size: 0.7em; font-weight: normal;">페어포카</span></div>
   <div class="cell day">목<br><span style="font-size: 0.7em; font-weight: normal;">앵콜데이</span></div>
   <div class="cell time">20:00</div>
@@ -943,7 +1371,7 @@ body {
 </div>
 
 <!-- 11.27 (금) 20:00 -->
-<div class="row" data-A="이승준" data-B="김찰리">
+<div class="row" data-month="2026-11" data-A="이승준" data-B="김찰리">
   <div class="cell date">11/27<br><span style="font-size: 0.7em; font-weight: normal;">페어포카</span></div>
   <div class="cell day">금<br><span style="font-size: 0.7em; font-weight: normal;">앵콜데이</span></div>
   <div class="cell time">20:00</div>
@@ -955,7 +1383,7 @@ body {
 </div>
 
 <!-- 11.28 (토) 15:00 -->
-<div class="row" data-A="송영미" data-B="이서영">
+<div class="row" data-month="2026-11" data-A="송영미" data-B="이서영">
   <div class="cell date">11/28<br><span style="font-size: 0.7em; font-weight: normal;">페어포카</span></div>
   <div class="cell day day-sat">토<br><span style="font-size: 0.7em; font-weight: normal;">앵콜데이</span></div>
   <div class="cell time">15:00</div>
@@ -967,7 +1395,7 @@ body {
 </div>
 
 <!-- 11.28 (토) 19:00 -->
-<div class="row" data-A="임찬민" data-B="이서영">
+<div class="row" data-month="2026-11" data-A="임찬민" data-B="이서영">
   <div class="cell date">11/28<br><span style="font-size: 0.7em; font-weight: normal;">페어포카</span></div>
   <div class="cell day day-sat">토<br><span style="font-size: 0.7em; font-weight: normal;">앵콜데이</span></div>
   <div class="cell time">19:00</div>
@@ -979,7 +1407,7 @@ body {
 </div>
 
 <!-- 11.29 (일) 14:00 -->
-<div class="row" data-A="이승준" data-B="김시유">
+<div class="row" data-month="2026-11" data-A="이승준" data-B="김시유">
   <div class="cell date">11/29<br><span style="font-size: 0.7em; font-weight: normal;">페어포카</span></div>
   <div class="cell day day-sun">일<br><span style="font-size: 0.7em; font-weight: normal;">앵콜데이</span></div>
   <div class="cell time">14:00</div>
@@ -991,7 +1419,7 @@ body {
 </div>
 
 <!-- 11.29 (일) 18:00 -->
-<div class="row" data-A="김담현" data-B="동현">
+<div class="row" data-month="2026-11" data-A="김담현" data-B="동현">
   <div class="cell date">11/29<br><span style="font-size: 0.7em; font-weight: normal;">페어포카</span></div>
   <div class="cell day day-sun">일<br><span style="font-size: 0.7em; font-weight: normal;">앵콜데이</span></div>
   <div class="cell time">18:00</div>
@@ -1002,10 +1430,10 @@ body {
   <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 
-      <div class="month-divider">2026년 12월</div>
+      <div class="month-divider" data-month="2026-12" onclick="toggleMonthFold('2026-12')"><div class="month-divider-left"><span>2026년 12월</span><span class="month-badge" id="month-count-2026-12"></span></div><span class="fold-arrow" id="month-arrow-2026-12">▼</span></div>
 		
 <!-- 12.1 (화) 20:00 -->
-<div class="row" data-A="송영미" data-B="전하영">
+<div class="row" data-month="2026-12" data-A="송영미" data-B="전하영">
   <div class="cell date">12/1<br><span style="font-size: 0.7em; font-weight: normal;">스페셜커튼콜</span></div>
   <div class="cell day day-wkd">화</div>
   <div class="cell time">20:00</div>
@@ -1017,7 +1445,7 @@ body {
 </div>
 		
 <!-- 12/2 (수) 16:00 -->
-<div class="row" data-A="김이담" data-B="김시유">
+<div class="row" data-month="2026-12" data-A="김이담" data-B="김시유">
   <div class="cell date">12/2<br><span style="font-size: 0.7em; font-weight: normal;">스페셜커튼콜</span></div>
   <div class="cell day day-wkd">수</div>
   <div class="cell time">16:00</div>
@@ -1029,7 +1457,7 @@ body {
 </div>
 
 <!-- 12/2 (수) 20:00 -->
-<div class="row" data-A="임찬민" data-B="이서영">
+<div class="row" data-month="2026-12" data-A="임찬민" data-B="이서영">
   <div class="cell date">12/2<br><span style="font-size: 0.7em; font-weight: normal;">스페셜커튼콜</span></div>
   <div class="cell day day-wkd">수</div>
   <div class="cell time">20:00</div>
@@ -1041,7 +1469,7 @@ body {
 </div>
 
 <!-- 12/3 (목) 20:00 -->
-<div class="row" data-A="김이담" data-B="동현">
+<div class="row" data-month="2026-12" data-A="김이담" data-B="동현">
   <div class="cell date">12/3<br><span style="font-size: 0.7em; font-weight: normal;">스페셜커튼콜</span></div>
   <div class="cell day day-wkd">목</div>
   <div class="cell time">20:00</div>
@@ -1053,7 +1481,7 @@ body {
 </div>
 
 <!-- 12/4 (금) 20:00 -->
-<div class="row" data-A="송영미" data-B="이서영">
+<div class="row" data-month="2026-12" data-A="송영미" data-B="이서영">
   <div class="cell date">12/4<br><span style="font-size: 0.7em; font-weight: normal;">스페셜커튼콜</span></div>
   <div class="cell day day-wkd">금</div>
   <div class="cell time">20:00</div>
@@ -1065,7 +1493,7 @@ body {
 </div>
 
 <!-- 12/5 (토) 15:00 -->
-<div class="row" data-A="이승준" data-B="김찰리">
+<div class="row" data-month="2026-12" data-A="이승준" data-B="김찰리">
   <div class="cell date">12/5<br><span style="font-size: 0.7em; font-weight: normal;">스페셜커튼콜</span></div>
   <div class="cell day day-sat">토</div>
   <div class="cell time">15:00</div>
@@ -1077,7 +1505,7 @@ body {
 </div>
 
 <!-- 12/5 (토) 19:00 -->
-<div class="row" data-A="이승준" data-B="동현">
+<div class="row" data-month="2026-12" data-A="이승준" data-B="동현">
   <div class="cell date">12/5<br><span style="font-size: 0.7em; font-weight: normal;">스페셜커튼콜</span></div>
   <div class="cell day day-sat">토</div>
   <div class="cell time">19:00</div>
@@ -1089,7 +1517,7 @@ body {
 </div>
 
 <!-- 12/6 (일) 14:00 -->
-<div class="row" data-A="임찬민" data-B="전하영">
+<div class="row" data-month="2026-12" data-A="임찬민" data-B="전하영">
   <div class="cell date">12/6<br><span style="font-size: 0.7em; font-weight: normal;">스페셜커튼콜</span></div>
   <div class="cell day day-sun">일</div>
   <div class="cell time">14:00</div>
@@ -1101,7 +1529,7 @@ body {
 </div>
 
 <!-- 12/6 (일) 18:00 -->
-<div class="row" data-A="김담현" data-B="김시유">
+<div class="row" data-month="2026-12" data-A="김담현" data-B="김시유">
   <div class="cell date">12/6<br><span style="font-size: 0.7em; font-weight: normal;">스페셜커튼콜</span></div>
   <div class="cell day day-sun">일</div>
   <div class="cell time">18:00</div>
@@ -1115,7 +1543,7 @@ body {
 <!-- 12/7 (월) - 공연없음 -->
 
 <!-- 12/8 (화) 20:00 -->
-<div class="row" data-A="김이담" data-B="김찰리">
+<div class="row" data-month="2026-12" data-A="김이담" data-B="김찰리">
   <div class="cell date">12/8<br><span style="font-size: 0.7em; font-weight: normal;">프로필폴라</span></div>
   <div class="cell day day-wkd">화</div>
   <div class="cell time">20:00</div>
@@ -1127,7 +1555,7 @@ body {
 </div>
 
 <!-- 12/9 (수) 16:00 -->
-<div class="row" data-A="송영미" data-B="이서영">
+<div class="row" data-month="2026-12" data-A="송영미" data-B="이서영">
   <div class="cell date">12/9<br><span style="font-size: 0.7em; font-weight: normal;">프로필폴라</span></div>
   <div class="cell day day-wkd">수</div>
   <div class="cell time">16:00</div>
@@ -1139,7 +1567,7 @@ body {
 </div>
 
 <!-- 12/9 (수) 20:00 -->
-<div class="row" data-A="이승준" data-B="김찰리">
+<div class="row" data-month="2026-12" data-A="이승준" data-B="김찰리">
   <div class="cell date">12/9<br><span style="font-size: 0.7em; font-weight: normal;">프로필폴라</span></div>
   <div class="cell day day-wkd">수</div>
   <div class="cell time">20:00</div>
@@ -1151,7 +1579,7 @@ body {
 </div>
 
 <!-- 12/10 (목) 20:00 -->
-<div class="row" data-A="임찬민" data-B="전하영">
+<div class="row" data-month="2026-12" data-A="임찬민" data-B="전하영">
   <div class="cell date">12/10<br><span style="font-size: 0.7em; font-weight: normal;">프로필폴라</span></div>
   <div class="cell day day-wkd">목</div>
   <div class="cell time">20:00</div>
@@ -1163,7 +1591,7 @@ body {
 </div>
 
 <!-- 12/11 (금) 16:00 -->
-<div class="row" data-A="김이담" data-B="김시유">
+<div class="row" data-month="2026-12" data-A="김이담" data-B="김시유">
   <div class="cell date">12/11<br><span style="font-size: 0.7em; font-weight: normal;">프로필폴라</span></div>
   <div class="cell day day-wkd">금</div>
   <div class="cell time">16:00</div>
@@ -1175,7 +1603,7 @@ body {
 </div>
 
 <!-- 12/11 (금) 20:00 -->
-<div class="row" data-A="송영미" data-B="전하영">
+<div class="row" data-month="2026-12" data-A="송영미" data-B="전하영">
   <div class="cell date">12/11<br><span style="font-size: 0.7em; font-weight: normal;">프로필폴라</span></div>
   <div class="cell day day-wkd">금</div>
   <div class="cell time">20:00</div>
@@ -1187,7 +1615,7 @@ body {
 </div>
 
 <!-- 12/12 (토) 15:00 -->
-<div class="row" data-A="이승준" data-B="김찰리">
+<div class="row" data-month="2026-12" data-A="이승준" data-B="김찰리">
   <div class="cell date">12/12<br><span style="font-size: 0.7em; font-weight: normal;">프로필폴라</span></div>
   <div class="cell day day-sat">토</div>
   <div class="cell time">15:00</div>
@@ -1199,7 +1627,7 @@ body {
 </div>
 
 <!-- 12/12 (토) 19:00 -->
-<div class="row" data-A="이승준" data-B="동현">
+<div class="row" data-month="2026-12" data-A="이승준" data-B="동현">
   <div class="cell date">12/12<br><span style="font-size: 0.7em; font-weight: normal;">프로필폴라</span></div>
   <div class="cell day day-sat">토</div>
   <div class="cell time">19:00</div>
@@ -1211,7 +1639,7 @@ body {
 </div>
 
 <!-- 12/13 (일) 14:00 -->
-<div class="row" data-A="임찬민" data-B="이서영">
+<div class="row" data-month="2026-12" data-A="임찬민" data-B="이서영">
   <div class="cell date">12/13<br><span style="font-size: 0.7em; font-weight: normal;">프로필폴라</span></div>
   <div class="cell day day-sun">일</div>
   <div class="cell time">14:00</div>
@@ -1223,7 +1651,7 @@ body {
 </div>
 
 <!-- 12/13 (일) 18:00 -->
-<div class="row" data-A="김담현" data-B="동현">
+<div class="row" data-month="2026-12" data-A="김담현" data-B="동현">
   <div class="cell date">12/13<br><span style="font-size: 0.7em; font-weight: normal;">프로필폴라</span></div>
   <div class="cell day day-sun">일</div>
   <div class="cell time">18:00</div>
@@ -1237,7 +1665,7 @@ body {
 <!-- 12/14 (월) - 공연없음 -->
 
 <!-- 12/15 (화) 20:00 -->
-<div class="row" data-A="김이담" data-B="김시유">
+<div class="row" data-month="2026-12" data-A="김이담" data-B="김시유">
   <div class="cell date">12/15<br><span style="font-size: 0.7em; font-weight: normal;">트리플적립</span></div>
   <div class="cell day day-wkd">화</div>
   <div class="cell time">20:00</div>
@@ -1249,7 +1677,7 @@ body {
 </div>
 
 <!-- 12/16 (수) 16:00 -->
-<div class="row" data-A="송영미" data-B="전하영">
+<div class="row" data-month="2026-12" data-A="송영미" data-B="전하영">
   <div class="cell date">12/16<br><span style="font-size: 0.7em; font-weight: normal;">트리플적립</span></div>
   <div class="cell day day-wkd">수</div>
   <div class="cell time">16:00</div>
@@ -1261,7 +1689,7 @@ body {
 </div>
 
 <!-- 12/16 (수) 20:00 -->
-<div class="row" data-A="이승준" data-B="동현">
+<div class="row" data-month="2026-12" data-A="이승준" data-B="동현">
   <div class="cell date">12/16<br><span style="font-size: 0.7em; font-weight: normal;">트리플적립</span></div>
   <div class="cell day day-wkd">수</div>
   <div class="cell time">20:00</div>
@@ -1273,7 +1701,7 @@ body {
 </div>
 
 <!-- 12/17 (목) 20:00 -->
-<div class="row" data-A="임찬민" data-B="이서영">
+<div class="row" data-month="2026-12" data-A="임찬민" data-B="이서영">
   <div class="cell date">12/17<br><span style="font-size: 0.7em; font-weight: normal;">트리플적립</span></div>
   <div class="cell day day-wkd">목</div>
   <div class="cell time">20:00</div>
@@ -1285,7 +1713,7 @@ body {
 </div>
 
 <!-- 12/18 (금) 20:00 -->
-<div class="row" data-A="김담현" data-B="김시유">
+<div class="row" data-month="2026-12" data-A="김담현" data-B="김시유">
   <div class="cell date">12/18<br><span style="font-size: 0.7em; font-weight: normal;">트리플적립</span></div>
   <div class="cell day day-wkd">금</div>
   <div class="cell time">20:00</div>
@@ -1297,7 +1725,7 @@ body {
 </div>
 
 <!-- 12/19 (토) 15:00 -->
-<div class="row" data-A="이승준" data-B="김찰리">
+<div class="row" data-month="2026-12" data-A="이승준" data-B="김찰리">
   <div class="cell date">12/19<br><span style="font-size: 0.7em; font-weight: normal;">트리플적립</span></div>
   <div class="cell day day-sat">토</div>
   <div class="cell time">15:00</div>
@@ -1309,7 +1737,7 @@ body {
 </div>
 
 <!-- 12/19 (토) 19:00 -->
-<div class="row" data-A="김이담" data-B="동현">
+<div class="row" data-month="2026-12" data-A="김이담" data-B="동현">
   <div class="cell date">12/19<br><span style="font-size: 0.7em; font-weight: normal;">트리플적립</span></div>
   <div class="cell day day-sat">토</div>
   <div class="cell time">19:00</div>
@@ -1321,7 +1749,7 @@ body {
 </div>
 
 <!-- 12/20 (일) 14:00 -->
-<div class="row" data-A="송영미" data-B="이서영">
+<div class="row" data-month="2026-12" data-A="송영미" data-B="이서영">
   <div class="cell date">12/20<br><span style="font-size: 0.7em; font-weight: normal;">트리플적립</span></div>
   <div class="cell day day-sun">일</div>
   <div class="cell time">14:00</div>
@@ -1333,7 +1761,7 @@ body {
 </div>
 
 <!-- 12/20 (일) 18:00 -->
-<div class="row" data-A="임찬민" data-B="전하영">
+<div class="row" data-month="2026-12" data-A="임찬민" data-B="전하영">
   <div class="cell date">12/20<br><span style="font-size: 0.7em; font-weight: normal;">트리플적립</span></div>
   <div class="cell day day-sun">일</div>
   <div class="cell time">18:00</div>
@@ -1345,7 +1773,7 @@ body {
 </div>
 
 <!-- 12/22 (화) 20:00 -->
-<div class="row" data-A="이승준" data-B="동현">
+<div class="row" data-month="2026-12" data-A="이승준" data-B="동현">
   <div class="cell date">12/22<br><span style="font-size: 0.7em; font-weight: normal;">사인회</span></div>
   <div class="cell day day-wkd">화</div>
   <div class="cell time">20:00</div>
@@ -1357,7 +1785,7 @@ body {
 </div>
 
 <!-- 12/23 (수) 16:00 -->
-<div class="row" data-A="김이담" data-B="김시유">
+<div class="row" data-month="2026-12" data-A="김이담" data-B="김시유">
   <div class="cell date">12/23<br><span style="font-size: 0.7em; font-weight: normal;">사인회</span></div>
   <div class="cell day day-wkd">수</div>
   <div class="cell time">16:00</div>
@@ -1369,7 +1797,7 @@ body {
 </div>
 
 <!-- 12/23 (수) 20:00 -->
-<div class="row" data-A="송영미" data-B="전하영">
+<div class="row" data-month="2026-12" data-A="송영미" data-B="전하영">
   <div class="cell date">12/23<br><span style="font-size: 0.7em; font-weight: normal;">사인회</span></div>
   <div class="cell day day-wkd">수</div>
   <div class="cell time">20:00</div>
@@ -1381,7 +1809,7 @@ body {
 </div>
 
 <!-- 12/24 (목) 20:00 -->
-<div class="row" data-A="송영미" data-B="이서영">
+<div class="row" data-month="2026-12" data-A="송영미" data-B="이서영">
   <div class="cell date">12/24<br><span style="font-size: 0.7em; font-weight: normal;">사인회</span></div>
   <div class="cell day day-wkd">목</div>
   <div class="cell time">20:00</div>
@@ -1393,7 +1821,7 @@ body {
 </div>
 
 <!-- 12/25 (금) 14:00 -->
-<div class="row" data-A="이승준" data-B="김찰리">
+<div class="row" data-month="2026-12" data-A="이승준" data-B="김찰리">
   <div class="cell date">12/25<br><span style="font-size: 0.7em; font-weight: normal;">사인회</span></div>
   <div class="cell day day-sun">금</div>
   <div class="cell time">14:00</div>
@@ -1405,7 +1833,7 @@ body {
 </div>
 
 <!-- 12/25 (금) 18:00 -->
-<div class="row" data-A="이승준" data-B="김시유">
+<div class="row" data-month="2026-12" data-A="이승준" data-B="김시유">
   <div class="cell date">12/25<br><span style="font-size: 0.7em; font-weight: normal;">사인회</span></div>
   <div class="cell day day-sun">금</div>
   <div class="cell time">18:00</div>
@@ -1417,7 +1845,7 @@ body {
 </div>
 
 <!-- 12/26 (토) 15:00 -->
-<div class="row" data-A="김담현" data-B="동현">
+<div class="row" data-month="2026-12" data-A="김담현" data-B="동현">
   <div class="cell date">12/26<br><span style="font-size: 0.7em; font-weight: normal;">사인회</span></div>
   <div class="cell day day-sat">토</div>
   <div class="cell time">15:00</div>
@@ -1429,7 +1857,7 @@ body {
 </div>
 
 <!-- 12/26 (토) 19:00 -->
-<div class="row" data-A="임찬민" data-B="전하영">
+<div class="row" data-month="2026-12" data-A="임찬민" data-B="전하영">
   <div class="cell date">12/26<br><span style="font-size: 0.7em; font-weight: normal;">사인회</span></div>
   <div class="cell day day-sat">토</div>
   <div class="cell time">19:00</div>
@@ -1441,7 +1869,7 @@ body {
 </div>
 
 <!-- 12/27 (일) 14:00 -->
-<div class="row" data-A="김이담" data-B="김찰리">
+<div class="row" data-month="2026-12" data-A="김이담" data-B="김찰리">
   <div class="cell date">12/27<br><span style="font-size: 0.7em; font-weight: normal;">사인회</span></div>
   <div class="cell day day-sun">일</div>
   <div class="cell time">14:00</div>
@@ -1453,7 +1881,7 @@ body {
 </div>
 
 <!-- 12/27 (일) 18:00 -->
-<div class="row" data-A="임찬민" data-B="이서영">
+<div class="row" data-month="2026-12" data-A="임찬민" data-B="이서영">
   <div class="cell date">12/27<br><span style="font-size: 0.7em; font-weight: normal;">사인회</span></div>
   <div class="cell day day-sun">일</div>
   <div class="cell time">18:00</div>
@@ -1467,7 +1895,7 @@ body {
 <!-- 12/28 (월) - 공연없음 -->
 
 <!-- 12/29 (화) 20:00 -->
-<div class="row" data-A="이승준" data-B="동현">
+<div class="row" data-month="2026-12" data-A="이승준" data-B="동현">
   <div class="cell date">12/29<br><span style="font-size: 0.7em; font-weight: normal;">페어폴라</span></div>
   <div class="cell day day-wkd">화</div>
   <div class="cell time">20:00</div>
@@ -1479,7 +1907,7 @@ body {
 </div>
 
 <!-- 12/30 (수) 16:00 -->
-<div class="row" data-A="김이담" data-B="김찰리">
+<div class="row" data-month="2026-12" data-A="김이담" data-B="김찰리">
   <div class="cell date">12/30<br><span style="font-size: 0.7em; font-weight: normal;">페어폴라</span></div>
   <div class="cell day day-wkd">수</div>
   <div class="cell time">16:00</div>
@@ -1491,7 +1919,7 @@ body {
 </div>
 
 <!-- 12/30 (수) 20:00 -->
-<div class="row" data-A="김담현" data-B="김시유">
+<div class="row" data-month="2026-12" data-A="김담현" data-B="김시유">
   <div class="cell date">12/30<br><span style="font-size: 0.7em; font-weight: normal;">페어폴라</span></div>
   <div class="cell day day-wkd">수</div>
   <div class="cell time">20:00</div>
@@ -1503,7 +1931,7 @@ body {
 </div>
 
 <!-- 12/31 (목) 20:00 -->
-<div class="row" data-A="임찬민" data-B="이서영">
+<div class="row" data-month="2026-12" data-A="임찬민" data-B="이서영">
   <div class="cell date">12/31<br><span style="font-size: 0.7em; font-weight: normal;">페어폴라</span></div>
   <div class="cell day day-wkd">목</div>
   <div class="cell time">20:00</div>
@@ -1514,10 +1942,10 @@ body {
   <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
 		
-      <div class="month-divider">2027년 1월</div>
+      <div class="month-divider" data-month="2027-01" onclick="toggleMonthFold('2027-01')"><div class="month-divider-left"><span>2027년 1월</span><span class="month-badge" id="month-count-2027-01"></span></div><span class="fold-arrow" id="month-arrow-2027-01">▼</span></div>
 		
 <!-- 1/1 (금) 14:00 -->
-<div class="row" data-A="이승준" data-B="김찰리">
+<div class="row" data-month="2027-01" data-A="이승준" data-B="김찰리">
   <div class="cell date">1/1<br><span style="font-size: 0.7em; font-weight: normal;">페어폴라</span></div>
   <div class="cell day day-sun">금</div>
   <div class="cell time">14:00</div>
@@ -1529,7 +1957,7 @@ body {
 </div>
 
 <!-- 1/1 (금) 18:00 -->
-<div class="row" data-A="이승준" data-B="김시유">
+<div class="row" data-month="2027-01" data-A="이승준" data-B="김시유">
   <div class="cell date">1/1<br><span style="font-size: 0.7em; font-weight: normal;">페어폴라</span></div>
   <div class="cell day day-sun">금</div>
   <div class="cell time">18:00</div>
@@ -1541,7 +1969,7 @@ body {
 </div>
 
 <!-- 1/2 (토) 15:00 -->
-<div class="row" data-A="임찬민" data-B="전하영">
+<div class="row" data-month="2027-01" data-A="임찬민" data-B="전하영">
   <div class="cell date">1/2<br><span style="font-size: 0.7em; font-weight: normal;">페어폴라</span></div>
   <div class="cell day day-sat">토</div>
   <div class="cell time">15:00</div>
@@ -1553,7 +1981,7 @@ body {
 </div>
 
 <!-- 1/2 (토) 19:00 -->
-<div class="row" data-A="김이담" data-B="동현">
+<div class="row" data-month="2027-01" data-A="김이담" data-B="동현">
   <div class="cell date">1/2<br><span style="font-size: 0.7em; font-weight: normal;">페어폴라</span></div>
   <div class="cell day day-sat">토</div>
   <div class="cell time">19:00</div>
@@ -1565,7 +1993,7 @@ body {
 </div>
 
 <!-- 1/3 (일) 14:00 -->
-<div class="row" data-A="송영미" data-B="전하영">
+<div class="row" data-month="2027-01" data-A="송영미" data-B="전하영">
   <div class="cell date">1/3<br><span style="font-size: 0.7em; font-weight: normal;">페어폴라</span></div>
   <div class="cell day day-sun">일</div>
   <div class="cell time">14:00</div>
@@ -1577,7 +2005,7 @@ body {
 </div>
 
 <!-- 1/3 (일) 18:00 -->
-<div class="row" data-A="이승준" data-B="김찰리">
+<div class="row" data-month="2027-01" data-A="이승준" data-B="김찰리">
   <div class="cell date">1/3<br><span style="font-size: 0.7em; font-weight: normal;">페어폴라</span></div>
   <div class="cell day day-sun">일</div>
   <div class="cell time">18:00</div>
@@ -1591,7 +2019,7 @@ body {
 <!-- 1/4 (월) - 공연없음 -->
 
 <!-- 1/5 (화) 20:00 -->
-<div class="row" data-A="김이담" data-B="김시유">
+<div class="row" data-month="2027-01" data-A="김이담" data-B="김시유">
   <div class="cell date">1/5<br><span style="font-size: 0.7em; font-weight: normal;">멜로디카드</span></div>
   <div class="cell day day-wkd">화</div>
   <div class="cell time">20:00</div>
@@ -1603,7 +2031,7 @@ body {
 </div>
 
 <!-- 1/6 (수) 16:00 -->
-<div class="row" data-A="임찬민" data-B="전하영">
+<div class="row" data-month="2027-01" data-A="임찬민" data-B="전하영">
   <div class="cell date">1/6<br><span style="font-size: 0.7em; font-weight: normal;">멜로디카드</span></div>
   <div class="cell day day-wkd">수</div>
   <div class="cell time">16:00</div>
@@ -1615,7 +2043,7 @@ body {
 </div>
 
 <!-- 1/6 (수) 20:00 -->
-<div class="row" data-A="이승준" data-B="동현">
+<div class="row" data-month="2027-01" data-A="이승준" data-B="동현">
   <div class="cell date">1/6<br><span style="font-size: 0.7em; font-weight: normal;">멜로디카드</span></div>
   <div class="cell day day-wkd">수</div>
   <div class="cell time">20:00</div>
@@ -1627,7 +2055,7 @@ body {
 </div>
 
 <!-- 1/7 (목) 20:00 -->
-<div class="row" data-A="송영미" data-B="이서영">
+<div class="row" data-month="2027-01" data-A="송영미" data-B="이서영">
   <div class="cell date">1/7<br><span style="font-size: 0.7em; font-weight: normal;">멜로디카드</span></div>
   <div class="cell day day-wkd">목</div>
   <div class="cell time">20:00</div>
@@ -1639,7 +2067,7 @@ body {
 </div>
 
 <!-- 1/8 (금) 20:00 -->
-<div class="row" data-A="임찬민" data-B="전하영">
+<div class="row" data-month="2027-01" data-A="임찬민" data-B="전하영">
   <div class="cell date">1/8<br><span style="font-size: 0.7em; font-weight: normal;">멜로디카드</span></div>
   <div class="cell day day-wkd">금</div>
   <div class="cell time">16:00</div>
@@ -1651,7 +2079,7 @@ body {
 </div>
 		
 <!-- 1/8 (금) 20:00 -->
-<div class="row" data-A="김담현" data-B="동현">
+<div class="row" data-month="2027-01" data-A="김담현" data-B="동현">
   <div class="cell date">1/8<br><span style="font-size: 0.7em; font-weight: normal;">멜로디카드</span></div>
   <div class="cell day day-wkd">금</div>
   <div class="cell time">20:00</div>
@@ -1663,7 +2091,7 @@ body {
 </div>
 
 <!-- 1/9 (토) 15:00 -->
-<div class="row" data-A="김이담" data-B="김찰리">
+<div class="row" data-month="2027-01" data-A="김이담" data-B="김찰리">
   <div class="cell date">1/9<br><span style="font-size: 0.7em; font-weight: normal;">멜로디카드</span></div>
   <div class="cell day day-sat">토</div>
   <div class="cell time">15:00</div>
@@ -1675,7 +2103,7 @@ body {
 </div>
 
 <!-- 1/9 (토) 19:00 -->
-<div class="row" data-A="이승준" data-B="김시유">
+<div class="row" data-month="2027-01" data-A="이승준" data-B="김시유">
   <div class="cell date">1/9<br><span style="font-size: 0.7em; font-weight: normal;">멜로디카드</span></div>
   <div class="cell day day-sat">토</div>
   <div class="cell time">19:00</div>
@@ -1687,7 +2115,7 @@ body {
 </div>
 
 <!-- 1/10 (일) 14:00 -->
-<div class="row" data-A="송영미" data-B="전하영">
+<div class="row" data-month="2027-01" data-A="송영미" data-B="전하영">
   <div class="cell date">1/10<br><span style="font-size: 0.7em; font-weight: normal;">멜로디카드</span></div>
   <div class="cell day day-sun">일</div>
   <div class="cell time">14:00</div>
@@ -1699,7 +2127,7 @@ body {
 </div>
 
 <!-- 1/10 (일) 18:00 -->
-<div class="row" data-A="임찬민" data-B="이서영">
+<div class="row" data-month="2027-01" data-A="임찬민" data-B="이서영">
   <div class="cell date">1/10<br><span style="font-size: 0.7em; font-weight: normal;">멜로디카드</span></div>
   <div class="cell day day-sun">일</div>
   <div class="cell time">18:00</div>
@@ -1711,7 +2139,7 @@ body {
 </div>		
 
 <!-- 1.12 (화) 20:00 -->
-<div class="row" data-A="송영미" data-B="이서영">
+<div class="row" data-month="2027-01" data-A="송영미" data-B="이서영">
   <div class="cell date">1/12<br><span style="font-size: 0.7em; font-weight: normal;">2차스콜</span></div>
   <div class="cell day">화</div>
   <div class="cell time">20:00</div>
@@ -1723,7 +2151,7 @@ body {
 </div>
 
 <!-- 1.13 (수) 16:00 -->
-<div class="row" data-A="김이담" data-B="김시유">
+<div class="row" data-month="2027-01" data-A="김이담" data-B="김시유">
   <div class="cell date">1/13<br><span style="font-size: 0.7em; font-weight: normal;">2차스콜</span></div>
   <div class="cell day">수</div>
   <div class="cell time">16:00</div>
@@ -1735,7 +2163,7 @@ body {
 </div>
 
 <!-- 1.13 (수) 20:00 -->
-<div class="row" data-A="이승준" data-B="동현">
+<div class="row" data-month="2027-01" data-A="이승준" data-B="동현">
   <div class="cell date">1/13<br><span style="font-size: 0.7em; font-weight: normal;">2차스콜</span></div>
   <div class="cell day">수</div>
   <div class="cell time">20:00</div>
@@ -1747,7 +2175,7 @@ body {
 </div>
 
 <!-- 1.14 (목) 20:00 -->
-<div class="row" data-A="임찬민" data-B="이서영">
+<div class="row" data-month="2027-01" data-A="임찬민" data-B="이서영">
   <div class="cell date">1/14<br><span style="font-size: 0.7em; font-weight: normal;">2차스콜</span></div>
   <div class="cell day">목</div>
   <div class="cell time">20:00</div>
@@ -1759,7 +2187,7 @@ body {
 </div>
 
 <!-- 1.15 (금) 16:00 -->
-<div class="row" data-A="송영미" data-B="전하영">
+<div class="row" data-month="2027-01" data-A="송영미" data-B="전하영">
   <div class="cell date">1/15<br><span style="font-size: 0.7em; font-weight: normal;">2차스콜</span></div>
   <div class="cell day">금</div>
   <div class="cell time">16:00</div>
@@ -1771,7 +2199,7 @@ body {
 </div>
 
 <!-- 1.15 (금) 20:00 -->
-<div class="row" data-A="이승준" data-B="김시유">
+<div class="row" data-month="2027-01" data-A="이승준" data-B="김시유">
   <div class="cell date">1/15<br><span style="font-size: 0.7em; font-weight: normal;">2차스콜</span></div>
   <div class="cell day">금</div>
   <div class="cell time">20:00</div>
@@ -1783,7 +2211,7 @@ body {
 </div>
 
 <!-- 1.16 (토) 15:00 -->
-<div class="row" data-A="김담현" data-B="김찰리">
+<div class="row" data-month="2027-01" data-A="김담현" data-B="김찰리">
   <div class="cell date">1/16<br><span style="font-size: 0.7em; font-weight: normal;">2차스콜</span></div>
   <div class="cell day-sat">토</div>
   <div class="cell time">15:00</div>
@@ -1795,7 +2223,7 @@ body {
 </div>
 
 <!-- 1.16 (토) 19:00 -->
-<div class="row" data-A="임찬민" data-B="전하영">
+<div class="row" data-month="2027-01" data-A="임찬민" data-B="전하영">
   <div class="cell date">1/16<br><span style="font-size: 0.7em; font-weight: normal;">2차스콜</span></div>
   <div class="cell day-sat">토</div>
   <div class="cell time">19:00</div>
@@ -1807,7 +2235,7 @@ body {
 </div>
 
 <!-- 1.17 (일) 14:00 -->
-<div class="row" data-A="이승준" data-B="동현">
+<div class="row" data-month="2027-01" data-A="이승준" data-B="동현">
   <div class="cell date">1/17<br><span style="font-size: 0.7em; font-weight: normal;">2차스콜</span></div>
   <div class="cell day-sun">일</div>
   <div class="cell time">14:00</div>
@@ -1819,7 +2247,7 @@ body {
 </div>
 
 <!-- 1.17 (일) 18:00 -->
-<div class="row" data-A="송영미" data-B="이서영">
+<div class="row" data-month="2027-01" data-A="송영미" data-B="이서영">
   <div class="cell date">1/17<br><span style="font-size: 0.7em; font-weight: normal;">2차스콜</span></div>
   <div class="cell day-sun">일</div>
   <div class="cell time">18:00</div>
@@ -1831,7 +2259,7 @@ body {
 </div>
 
 <!-- 1.19 (화) 20:00 -->
-<div class="row" data-A="이승준" data-B="김시유">
+<div class="row" data-month="2027-01" data-A="이승준" data-B="김시유">
   <div class="cell date">1/19<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이/<br>셀카폴라</span></div>
   <div class="cell day">화</div>
   <div class="cell time">20:00</div>
@@ -1843,7 +2271,7 @@ body {
 </div>
 
 <!-- 1.20 (수) 16:00 -->
-<div class="row" data-A="김담현" data-B="동현">
+<div class="row" data-month="2027-01" data-A="김담현" data-B="동현">
   <div class="cell date">1/20<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이/<br>셀카폴라</span></div>
   <div class="cell day">수</div>
   <div class="cell time">16:00</div>
@@ -1855,7 +2283,7 @@ body {
 </div>
 
 <!-- 1.20 (수) 20:00 -->
-<div class="row" data-A="송영미" data-B="이서영">
+<div class="row" data-month="2027-01" data-A="송영미" data-B="이서영">
   <div class="cell date">1/20<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이/<br>셀카폴라</span></div>
   <div class="cell day">수</div>
   <div class="cell time">20:00</div>
@@ -1867,7 +2295,7 @@ body {
 </div>
 
 <!-- 1.21 (목) 20:00 -->
-<div class="row" data-A="이승준" data-B="김찰리">
+<div class="row" data-month="2027-01" data-A="이승준" data-B="김찰리">
   <div class="cell date">1/21<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이/<br>셀카폴라</span></div>
   <div class="cell day">목</div>
   <div class="cell time">20:00</div>
@@ -1879,7 +2307,7 @@ body {
 </div>
 
 <!-- 1.22 (금) 16:00 -->
-<div class="row" data-A="임찬민" data-B="전하영">
+<div class="row" data-month="2027-01" data-A="임찬민" data-B="전하영">
   <div class="cell date">1/22<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이/<br>셀카폴라</span></div>
   <div class="cell day">금</div>
   <div class="cell time">16:00</div>
@@ -1891,7 +2319,7 @@ body {
 </div>
 
 <!-- 1.22 (금) 20:00 -->
-<div class="row" data-A="김이담" data-B="김시유">
+<div class="row" data-month="2027-01" data-A="김이담" data-B="김시유">
   <div class="cell date">1/22<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이/<br>셀카폴라</span></div>
   <div class="cell day">금</div>
   <div class="cell time">20:00</div>
@@ -1903,7 +2331,7 @@ body {
 </div>
 
 <!-- 1.23 (토) 15:00 -->
-<div class="row" data-A="이승준" data-B="동현">
+<div class="row" data-month="2027-01" data-A="이승준" data-B="동현">
   <div class="cell date">1/23<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이/<br>셀카폴라</span></div>
   <div class="cell day-sat">토</div>
   <div class="cell time">15:00</div>
@@ -1915,7 +2343,7 @@ body {
 </div>
 
 <!-- 1.23 (토) 19:00 -->
-<div class="row" data-A="김이담" data-B="김찰리">
+<div class="row" data-month="2027-01" data-A="김이담" data-B="김찰리">
   <div class="cell date">1/23<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이/<br>셀카폴라</span></div>
   <div class="cell day-sat">토</div>
   <div class="cell time">19:00</div>
@@ -1927,7 +2355,7 @@ body {
 </div>
 
 <!-- 1.24 (일) 14:00 -->
-<div class="row" data-A="송영미" data-B="전하영">
+<div class="row" data-month="2027-01" data-A="송영미" data-B="전하영">
   <div class="cell date">1/24<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이/<br>셀카폴라</span></div>
   <div class="cell day-sun">일</div>
   <div class="cell time">14:00</div>
@@ -1939,7 +2367,7 @@ body {
 </div>
 
 <!-- 1.24 (일) 18:00 -->
-<div class="row" data-A="임찬민" data-B="이서영">
+<div class="row" data-month="2027-01" data-A="임찬민" data-B="이서영">
   <div class="cell date">1/24<br><span style="font-size: 0.7em; font-weight: normal;">커튼콜데이/<br>셀카폴라</span></div>
   <div class="cell day-sun">일</div>
   <div class="cell time">18:00</div>
@@ -1951,7 +2379,7 @@ body {
 </div>
 
 <!-- 1.26 (화) 20:00 -->
-<div class="row" data-A="이승준" data-B="김시유">
+<div class="row" data-month="2027-01" data-A="이승준" data-B="김시유">
   <div class="cell date">1/26<br><span style="font-size: 0.7em; font-weight: normal;">럭키드로우</span></div>
   <div class="cell day">화</div>
   <div class="cell time">20:00</div>
@@ -1963,7 +2391,7 @@ body {
 </div>
 
 <!-- 1.27 (수) 16:00 -->
-<div class="row" data-A="김이담" data-B="김찰리">
+<div class="row" data-month="2027-01" data-A="김이담" data-B="김찰리">
   <div class="cell date">1/27<br><span style="font-size: 0.7em; font-weight: normal;">럭키드로우</span></div>
   <div class="cell day">수</div>
   <div class="cell time">16:00</div>
@@ -1975,7 +2403,7 @@ body {
 </div>
 
 <!-- 1.27 (수) 20:00 -->
-<div class="row" data-A="송영미" data-B="전하영">
+<div class="row" data-month="2027-01" data-A="송영미" data-B="전하영">
   <div class="cell date">1/27<br><span style="font-size: 0.7em; font-weight: normal;">럭키드로우</span></div>
   <div class="cell day">수</div>
   <div class="cell time">20:00</div>
@@ -1987,7 +2415,7 @@ body {
 </div>
 
 <!-- 1.28 (목) 20:00 -->
-<div class="row" data-A="임찬민" data-B="이서영">
+<div class="row" data-month="2027-01" data-A="임찬민" data-B="이서영">
   <div class="cell date">1/28<br><span style="font-size: 0.7em; font-weight: normal;">럭키드로우</span></div>
   <div class="cell day">목</div>
   <div class="cell time">20:00</div>
@@ -1999,7 +2427,7 @@ body {
 </div>
 
 <!-- 1.29 (금) 16:00 -->
-<div class="row" data-A="이승준" data-B="동현">
+<div class="row" data-month="2027-01" data-A="이승준" data-B="동현">
   <div class="cell date">1/29<br><span style="font-size: 0.7em; font-weight: normal;">럭키드로우</span></div>
   <div class="cell day">금</div>
   <div class="cell time">16:00</div>
@@ -2011,7 +2439,7 @@ body {
 </div>
 
 <!-- 1.29 (금) 20:00 -->
-<div class="row" data-A="김담현" data-B="김시유">
+<div class="row" data-month="2027-01" data-A="김담현" data-B="김시유">
   <div class="cell date">1/29<br><span style="font-size: 0.7em; font-weight: normal;">럭키드로우</span></div>
   <div class="cell day">금</div>
   <div class="cell time">20:00</div>
@@ -2023,7 +2451,7 @@ body {
 </div>
 
 <!-- 1.30 (토) 15:00 -->
-<div class="row" data-A="김이담" data-B="동현">
+<div class="row" data-month="2027-01" data-A="김이담" data-B="동현">
   <div class="cell date">1/30<br><span style="font-size: 0.7em; font-weight: normal;">럭키드로우</span></div>
   <div class="cell day-sat">토</div>
   <div class="cell time">15:00</div>
@@ -2035,7 +2463,7 @@ body {
 </div>
 
 <!-- 1.30 (토) 19:00 -->
-<div class="row" data-A="이승준" data-B="김찰리">
+<div class="row" data-month="2027-01" data-A="이승준" data-B="김찰리">
   <div class="cell date">1/30<br><span style="font-size: 0.7em; font-weight: normal;">럭키드로우</span></div>
   <div class="cell day-sat">토</div>
   <div class="cell time">19:00</div>
@@ -2047,7 +2475,7 @@ body {
 </div>
 
 <!-- 1.31 (일) 14:00 -->
-<div class="row" data-A="송영미" data-B="이서영">
+<div class="row" data-month="2027-01" data-A="송영미" data-B="이서영">
   <div class="cell date">1/31<br><span style="font-size: 0.7em; font-weight: normal;">럭키드로우</span></div>
   <div class="cell day-sun">일</div>
   <div class="cell time">14:00</div>
@@ -2059,7 +2487,7 @@ body {
 </div>
 
 <!-- 1.31 (일) 18:00 -->
-<div class="row" data-A="임찬민" data-B="전하영">
+<div class="row" data-month="2027-01" data-A="임찬민" data-B="전하영">
   <div class="cell date">1/31<br><span style="font-size: 0.7em; font-weight: normal;">럭키드로우</span></div>
   <div class="cell day-sun">일</div>
   <div class="cell time">18:00</div>
@@ -2069,11 +2497,23 @@ body {
   <div class="cell"><button class="copy-btn" onclick="copyRow(this)">☂️</button></div>
   <div class="cell"><input type="number" min="0" inputmode="numeric" class="unstamped-input" placeholder="0"></div>
 </div>
+      </div>
   </div>
-  
-  <!-- 도장 섹션 -->
-  <div class="settle-wrap">
-    <div class="legend-title">STEMP ACCOUNTS</div>
+  </div>
+
+  <!-- [시트 2] 도장 & 캐스팅 정산 -->
+  <div class="sheet-panel" data-sheet-panel="settle">
+<div class="accordion-wrap" style="margin-top: 24px;">
+  <div class="accordion-header" onclick="toggleSectionFold('sec-stamp-body', 'sec-stamp-arrow')">
+    <div class="accordion-title-group">
+      <span class="accordion-title">STAMP ACCOUNTS (총 도장 정산)</span>
+    </div>
+    <span class="fold-arrow" id="sec-stamp-arrow">▼</span>
+  </div>
+  <div class="accordion-body" id="sec-stamp-body">
+    <!-- 도장 섹션 -->
+  <div class="settle-wrap" style="margin-top:0; padding:0;">
+    
     <div class="stamp-total-box">
       <div class="stamp-total-card">
         <div class="stamp-total-label">총 도장 갯수</div>
@@ -2081,11 +2521,51 @@ body {
         <div class="stamp-total-sub">(좌석 입력 <span id="seated-stamp-count">0</span> + 미수표 <span id="unstamped-stamp-count">0</span>)</div>
       </div>
     </div>
+
+    <!-- 도장 혜택 (할인권 & 폴라로이드) 카드 -->
+    <div class="role-card reward-role-card">
+      <div class="cgl">REWARD (할인권 · 폴라로이드)</div>
+
+      <div class="reward-summary-row">
+        <div class="reward-stat-box highlight-pink">
+          <div class="reward-stat-title">50% 할인권 (3개당 1매)</div>
+          <div class="reward-stat-num"><span id="unused-discount-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-discount-count">0</span>매</span></div>
+          <div class="reward-stat-desc" id="next-discount-hint">다음 할인권까지 도장 3개</div>
+        </div>
+        <div class="reward-stat-box highlight-cyan">
+          <div class="reward-stat-title">폴라로이드 (5개당 1매)</div>
+          <div class="reward-stat-num"><span id="unused-polaroid-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-polaroid-count">0</span>매</span></div>
+          <div class="reward-stat-desc" id="next-polaroid-hint">다음 폴라로이드까지 도장 5개</div>
+        </div>
+      </div>
+
+      <div class="coupon-filter-bar">
+        <div class="coupon-tabs">
+          <button type="button" class="coupon-tab-btn active" data-coupon-filter="all" onclick="switchCouponFilter('all', this)">전체 (<span id="tab-cnt-all">0</span>)</button>
+          <button type="button" class="coupon-tab-btn" data-coupon-filter="unused" onclick="switchCouponFilter('unused', this)">미사용 (<span id="tab-cnt-unused">0</span>)</button>
+          <button type="button" class="coupon-tab-btn" data-coupon-filter="used" onclick="switchCouponFilter('used', this)">사용완료 (<span id="tab-cnt-used">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="coupon-list" id="coupon-list-container">
+        <div class="coupon-empty">도장을 3개 모으면 50% 할인권이, 추가로 2개(총 5개)를 모으면 폴라로이드가 발급됩니다.</div>
+      </div>
+    </div>
   </div>
 
-  <!-- 정산 섹션 -->
-  <div class="settle-wrap">
-    <div class="legend-title">CASTING ACCOUNTS</div>
+  
+  </div>
+</div><div class="accordion-wrap" style="margin-top: 24px;">
+  <div class="accordion-header" onclick="toggleSectionFold('sec-casting-body', 'sec-casting-arrow')">
+    <div class="accordion-title-group">
+      <span class="accordion-title">CASTING ACCOUNTS (배우별 정산)</span>
+    </div>
+    <span class="fold-arrow" id="sec-casting-arrow">▼</span>
+  </div>
+  <div class="accordion-body" id="sec-casting-body">
+    <!-- 정산 섹션 -->
+  <div class="settle-wrap" style="margin-top:0; padding:0;">
+    
     <div class="counting-section">
       
       <div class="role-grid">
@@ -2165,9 +2645,23 @@ body {
     </div>
   </div>
   
-  <!-- 좌석 배치도 -->
-  <div class="seating-section">
-    <div class="seating-title">SEATING MAP</div>
+  
+  </div>
+</div>  </div>
+
+  <!-- [시트 3] 좌석 배치도 -->
+  <div class="sheet-panel" data-sheet-panel="seating">
+<div class="accordion-wrap" style="margin-top: 24px;">
+  <div class="accordion-header" onclick="toggleSectionFold('sec-seating-body', 'sec-seating-arrow')">
+    <div class="accordion-title-group">
+      <span class="accordion-title">SEATING MAP (좌석 배치도)</span>
+    </div>
+    <span class="fold-arrow" id="sec-seating-arrow">▼</span>
+  </div>
+  <div class="accordion-body" id="sec-seating-body">
+    <!-- 좌석 배치도 -->
+  <div class="seating-section" style="margin-top:0; border:none; background:transparent; box-shadow:none; padding:8px 0;">
+    
     <div class="seating-desc">좌석 입력 시 관람 횟수에 맞춰 도면에 색상이 자동으로 강조됩니다.</div>
     
     <div class="seat-legend">
@@ -2191,6 +2685,9 @@ body {
     </div>
   </div>
 
+
+  </div>
+</div>  </div>
 <script>
 const layoutData = {
   A: [
@@ -2368,6 +2865,7 @@ function applyFilters() {
     if (countInfo) countInfo.innerText = `선택 배우 [${activeActorsList.join(', ')}] 출연 회차 (${visibleCount}회)`;
     if (selectedCount) selectedCount.innerText = `${visibleCount}건`;
   }
+  refreshScheduleVisibility();
 }
 
 function resetFilter() {
@@ -2382,6 +2880,7 @@ function resetFilter() {
   const selectedCount = document.getElementById('selected-count');
   if (countInfo) countInfo.innerText = '전체 공연 스케줄';
   if (selectedCount) selectedCount.innerText = `전체`;
+  refreshScheduleVisibility();
 }
 
 function copyRow(btn) {
@@ -2462,7 +2961,24 @@ function updateCastingCounts() {
   if (totalLblEl) totalLblEl.innerText = `/ ${totalSchedules}회`;
 }
 
-// 총 도장 갯수 계산 함수 (좌석 입력 공연 수 + 미수표 입력 합계)
+// 할인권 및 폴라로이드 상태 관리
+let usedCouponMap = {};
+let currentCouponFilter = 'all';
+
+function switchCouponFilter(filterType, btnEl) {
+  currentCouponFilter = filterType;
+  document.querySelectorAll('.coupon-tab-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  updateTotalStamps();
+}
+
+function toggleCouponUsed(couponId) {
+  usedCouponMap[couponId] = !usedCouponMap[couponId];
+  autoSaveData();
+  updateTotalStamps();
+}
+
+// 총 도장 갯수 및 할인권/폴라로이드 계산 함수 (3개: 50% 할인권, +2개(5개): 폴라로이드 주기)
 function updateTotalStamps() {
   const seatInputs = document.querySelectorAll('.seat-input');
   const unstampedInputs = document.querySelectorAll('.unstamped-input');
@@ -2491,16 +3007,122 @@ function updateTotalStamps() {
   if (totalEl) totalEl.innerText = totalStamps;
   if (seatedEl) seatedEl.innerText = seatedCount;
   if (unstampedEl) unstampedEl.innerText = unstampedCount;
+
+  // 5개 주기: 3번째 도장 -> 50% 할인권, 5번째 도장(+2개) -> 폴라로이드
+  const cycles = Math.floor(totalStamps / 5);
+  const remainder = totalStamps % 5;
+
+  const discountTotal = cycles + (remainder >= 3 ? 1 : 0);
+  const polaroidTotal = cycles;
+
+  const coupons = [];
+  for (let i = 1; i <= discountTotal; i++) {
+    const milestone = (i - 1) * 5 + 3;
+    const id = `discount-${i}`;
+    coupons.push({
+      id,
+      type: 'discount',
+      badge: '50% 할인권',
+      name: `50% 할인권 #${i}`,
+      meta: `도장 ${milestone}개 달성 혜택`,
+      used: !!usedCouponMap[id]
+    });
+  }
+  for (let i = 1; i <= polaroidTotal; i++) {
+    const milestone = i * 5;
+    const id = `polaroid-${i}`;
+    coupons.push({
+      id,
+      type: 'polaroid',
+      badge: '폴라로이드',
+      name: `폴라로이드 뽑기권 #${i}`,
+      meta: `도장 ${milestone}개 달성 혜택`,
+      used: !!usedCouponMap[id]
+    });
+  }
+
+  // 달성 순(도장 개수 순) 정렬
+  coupons.sort((a, b) => {
+    const numA = parseInt(a.meta.replace(/[^0-9]/g, ''), 10);
+    const numB = parseInt(b.meta.replace(/[^0-9]/g, ''), 10);
+    return numA - numB;
+  });
+
+  const unusedDiscount = coupons.filter(c => c.type === 'discount' && !c.used).length;
+  const unusedPolaroid = coupons.filter(c => c.type === 'polaroid' && !c.used).length;
+  const unusedAll = coupons.filter(c => !c.used).length;
+  const usedAll = coupons.filter(c => c.used).length;
+
+  const uDiscEl = document.getElementById('unused-discount-count');
+  const tDiscEl = document.getElementById('total-discount-count');
+  const uPolaEl = document.getElementById('unused-polaroid-count');
+  const tPolaEl = document.getElementById('total-polaroid-count');
+
+  if (uDiscEl) uDiscEl.innerText = unusedDiscount;
+  if (tDiscEl) tDiscEl.innerText = discountTotal;
+  if (uPolaEl) uPolaEl.innerText = unusedPolaroid;
+  if (tPolaEl) tPolaEl.innerText = polaroidTotal;
+
+  // 다음 혜택까지 남은 도장 수 안내
+  const nextDiscNeed = remainder < 3 ? (3 - remainder) : (8 - remainder);
+  const nextPolaNeed = 5 - remainder;
+  const nextDiscHint = document.getElementById('next-discount-hint');
+  const nextPolaHint = document.getElementById('next-polaroid-hint');
+  if (nextDiscHint) nextDiscHint.innerText = `다음 50% 할인권까지 도장 ${nextDiscNeed}개`;
+  if (nextPolaHint) nextPolaHint.innerText = `다음 폴라로이드까지 도장 ${nextPolaNeed}개`;
+
+  // 탭 카운트 갱신
+  const tabAll = document.getElementById('tab-cnt-all');
+  const tabUnused = document.getElementById('tab-cnt-unused');
+  const tabUsed = document.getElementById('tab-cnt-used');
+  if (tabAll) tabAll.innerText = coupons.length;
+  if (tabUnused) tabUnused.innerText = unusedAll;
+  if (tabUsed) tabUsed.innerText = usedAll;
+
+  // 리스트 렌더링
+  const container = document.getElementById('coupon-list-container');
+  if (!container) return;
+
+  const filtered = coupons.filter(c => {
+    if (currentCouponFilter === 'unused') return !c.used;
+    if (currentCouponFilter === 'used') return c.used;
+    return true;
+  });
+
+  if (coupons.length === 0) {
+    container.innerHTML = `<div class="coupon-empty">도장을 3개 모으면 50% 할인권이, 추가로 2개(총 5개)를 모으면 폴라로이드 뽑기권이 발급됩니다.</div>`;
+    return;
+  }
+
+  if (filtered.length === 0) {
+    const emptyMsg = currentCouponFilter === 'unused' ? '사용 가능한 미사용 할인권이 없습니다.' : '사용 완료된 할인권이 없습니다.';
+    container.innerHTML = `<div class="coupon-empty">${emptyMsg}</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(c => `
+    <div class="coupon-ticket type-${c.type} ${c.used ? 'used' : ''}">
+      <div class="coupon-info">
+        <span class="coupon-badge">${c.badge}</span>
+        <div class="coupon-name">${c.name}</div>
+        <div class="coupon-meta">${c.meta} · ${c.used ? '사용완료' : '사용가능'}</div>
+      </div>
+      <button type="button" class="coupon-use-btn" onclick="toggleCouponUsed('${c.id}')">
+        ${c.used ? '사용취소' : '사용하기'}
+      </button>
+    </div>
+  `).join('');
 }
 
-// 자동 저장 함수 (좌석 입력값 + 미수표 입력값 로컬 스토리지에 기록)
+// 자동 저장 함수 (좌석 입력값 + 미수표 입력값 + 할인권 사용 상태 로컬 스토리지에 기록)
 function autoSaveData() {
   const inputs = document.querySelectorAll('.seat-input');
   const unstampedInputs = document.querySelectorAll('.unstamped-input');
 
   const backupPayload = {
     seats: Array.from(inputs).map(input => input.value),
-    unstamped: Array.from(unstampedInputs).map(input => input.value)
+    unstamped: Array.from(unstampedInputs).map(input => input.value),
+    usedCoupons: usedCouponMap
   };
   localStorage.setItem('puberty_seat_backup_v3', JSON.stringify(backupPayload));
 }
@@ -2532,6 +3154,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
           });
         }
+        if (parsed.usedCoupons && typeof parsed.usedCoupons === 'object') {
+          usedCouponMap = parsed.usedCoupons;
+        }
       } else if (Array.isArray(parsed)) {
         inputs.forEach((input, index) => {
           if (typeof parsed[index] === 'string') {
@@ -2548,6 +3173,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateAllSeats();
   updateCastingCounts();
   updateTotalStamps();
+  refreshScheduleVisibility();
 
   // 3. 좌석 및 미수표 input 값이 바뀔 때마다 실시간 자동 저장 및 화면 업데이트
   inputs.forEach(input => {
@@ -2621,6 +3247,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   }
                 });
               }
+              usedCouponMap = (fileData.usedCoupons && typeof fileData.usedCoupons === 'object') ? fileData.usedCoupons : {};
             } else if (Array.isArray(fileData) && typeof fileData[0] === 'object' && fileData[0] !== null) {
               fileData.forEach(item => {
                 if (item.index !== undefined && inputs[item.index] !== undefined) {
@@ -2653,6 +3280,118 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 	
+
+// === 시트(탭) & 접어두기(아코디언) 상태 관리 ===
+let currentMainSheet = 'all';
+let currentMonthTab = 'all';
+const foldedMonths = {
+  '2026-11': false,
+  '2026-12': false,
+  '2027-01': false
+};
+
+function switchMainSheet(sheetName, btnEl) {
+  currentMainSheet = sheetName;
+  document.querySelectorAll('.sheet-tab').forEach(tab => tab.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+
+  const panels = document.querySelectorAll('.sheet-panel');
+  panels.forEach(panel => {
+    const target = panel.getAttribute('data-sheet-panel');
+    if (sheetName === 'all' || target === sheetName) {
+      panel.classList.remove('sheet-hidden');
+    } else {
+      panel.classList.add('sheet-hidden');
+    }
+  });
+}
+
+function switchMonthTab(monthCode, btnEl) {
+  currentMonthTab = monthCode;
+  document.querySelectorAll('.month-tab').forEach(tab => tab.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+
+  // 월별 탭을 선택하면 해당 월이 접혀있었을 경우 자동으로 펼쳐줌
+  if (monthCode !== 'all' && foldedMonths[monthCode]) {
+    foldedMonths[monthCode] = false;
+  }
+  refreshScheduleVisibility();
+}
+
+function toggleMonthFold(monthCode) {
+  foldedMonths[monthCode] = !foldedMonths[monthCode];
+  refreshScheduleVisibility();
+}
+
+function setAllMonthsFold(shouldFold) {
+  Object.keys(foldedMonths).forEach(k => {
+    foldedMonths[k] = shouldFold;
+  });
+  refreshScheduleVisibility();
+}
+
+function toggleSectionFold(bodyId, arrowId) {
+  const bodyEl = document.getElementById(bodyId);
+  const arrowEl = document.getElementById(arrowId);
+  if (!bodyEl) return;
+  bodyEl.classList.toggle('collapsed');
+  if (arrowEl) {
+    arrowEl.classList.toggle('rotated');
+  }
+}
+
+function refreshScheduleVisibility() {
+  const dividers = document.querySelectorAll('.month-divider');
+  const rows = document.querySelectorAll('.row');
+
+  dividers.forEach(div => {
+    const m = div.getAttribute('data-month');
+    const arrow = document.getElementById(`month-arrow-${m}`);
+    if (arrow) {
+      if (foldedMonths[m]) arrow.classList.add('rotated');
+      else arrow.classList.remove('rotated');
+    }
+
+    if (currentMonthTab !== 'all' && m !== currentMonthTab) {
+      div.classList.add('month-tab-hidden');
+    } else {
+      div.classList.remove('month-tab-hidden');
+    }
+  });
+
+  const monthVisibleCounts = { '2026-11': 0, '2026-12': 0, '2027-01': 0 };
+  const monthTotalCounts = { '2026-11': 0, '2026-12': 0, '2027-01': 0 };
+
+  rows.forEach(row => {
+    const m = row.getAttribute('data-month');
+    if (monthTotalCounts[m] !== undefined) {
+      monthTotalCounts[m]++;
+      if (!row.classList.contains('hidden')) {
+        monthVisibleCounts[m]++;
+      }
+    }
+
+    if (currentMonthTab !== 'all' && m !== currentMonthTab) {
+      row.classList.add('month-tab-hidden');
+    } else {
+      row.classList.remove('month-tab-hidden');
+    }
+
+    if (foldedMonths[m]) {
+      row.classList.add('month-folded');
+    } else {
+      row.classList.remove('month-folded');
+    }
+  });
+
+  Object.keys(monthTotalCounts).forEach(m => {
+    const badge = document.getElementById(`month-count-${m}`);
+    if (badge) {
+      badge.innerText = `${monthVisibleCounts[m]} / ${monthTotalCounts[m]}회`;
+    }
+  });
+}
+
 </script>
 </body>
 </html>
