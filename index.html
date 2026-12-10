@@ -2519,13 +2519,13 @@ body {
         <div class="stamp-total-label">총 도장 갯수</div>
         <div class="stamp-total-value"><span id="total-stamp-count">0</span>개</div>
         <div class="stamp-total-sub">(좌석 입력 <span id="seated-stamp-count">0</span> + 미수표 <span id="unstamped-stamp-count">0</span>)</div>
-        <div class="stamp-total-sub" style="margin-top:6px; color:var(--aurora-cyan); font-weight:700;">혜택 발급 후 잔여 도장: <span id="remaining-stamp-count">0</span>개 (차감 <span id="used-stamp-count">0</span>개)</div>
+        <div class="stamp-total-sub" style="margin-top:6px; color:var(--aurora-cyan); font-weight:700;">혜택 반영 후 남은 도장: <span id="remaining-stamp-count">0</span>개</div>
       </div>
     </div>
 
     <!-- 도장 혜택 (할인권 & 폴라로이드) 카드 -->
     <div class="role-card reward-role-card">
-      <div class="cgl">REWARD (할인권 · 폴라로이드)</div>
+      <div class="cgl">COUPON &amp; REWARD (할인권 · 폴라로이드)</div>
 
       <div class="reward-summary-row">
         <div class="reward-stat-box highlight-pink">
@@ -3007,8 +3007,19 @@ function updateTotalStamps() {
   const totalStamps = seatedCount + unstampedCount;
 
   // 5개 주기: 3번째 도장 -> 50% 할인권, 5번째 도장(+2개) -> 폴라로이드
+  // 예: 총 12개 -> 5개 주기 2번(10개 혜택 반영) 후 남은 도장 2개
   const cycles = Math.floor(totalStamps / 5);
   const remainder = totalStamps % 5;
+
+  const totalEl = document.getElementById('total-stamp-count');
+  const seatedEl = document.getElementById('seated-stamp-count');
+  const unstampedEl = document.getElementById('unstamped-stamp-count');
+  const remainingEl = document.getElementById('remaining-stamp-count');
+
+  if (totalEl) totalEl.innerText = totalStamps;
+  if (seatedEl) seatedEl.innerText = seatedCount;
+  if (unstampedEl) unstampedEl.innerText = unstampedCount;
+  if (remainingEl) remainingEl.innerText = remainder;
 
   const discountTotal = cycles + (remainder >= 3 ? 1 : 0);
   const polaroidTotal = cycles;
@@ -3023,7 +3034,6 @@ function updateTotalStamps() {
       badge: '50% 할인권',
       name: `50% 할인권 #${i}`,
       meta: `도장 ${milestone}개 달성 혜택`,
-      stampCost: 3,
       used: !!usedCouponMap[id]
     });
   }
@@ -3036,26 +3046,9 @@ function updateTotalStamps() {
       badge: '폴라로이드',
       name: `폴라로이드 뽑기권 #${i}`,
       meta: `도장 ${milestone}개 달성 혜택`,
-      stampCost: 2,
       used: !!usedCouponMap[id]
     });
   }
-
-  // '사용완료' 체크된 쿠폰에 쓰인 도장 수 합산 (50% 할인권 = 3개, 폴라로이드 = 추가 2개)
-  const usedStamps = coupons.reduce((sum, c) => sum + (c.used ? c.stampCost : 0), 0);
-  const remainingStamps = Math.max(0, totalStamps - usedStamps);
-
-  const totalEl = document.getElementById('total-stamp-count');
-  const seatedEl = document.getElementById('seated-stamp-count');
-  const unstampedEl = document.getElementById('unstamped-stamp-count');
-  const remainingEl = document.getElementById('remaining-stamp-count');
-  const usedStampEl = document.getElementById('used-stamp-count');
-
-  if (totalEl) totalEl.innerText = totalStamps;
-  if (seatedEl) seatedEl.innerText = seatedCount;
-  if (unstampedEl) unstampedEl.innerText = unstampedCount;
-  if (remainingEl) remainingEl.innerText = remainingStamps;
-  if (usedStampEl) usedStampEl.innerText = usedStamps;
 
   // 달성 순(도장 개수 순) 정렬
   coupons.sort((a, b) => {
