@@ -861,6 +861,9 @@ body {
   padding-bottom: 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
+.coupon-filter-bar.hidden {
+  display: none;
+}
 .coupon-tabs {
   display: flex;
   gap: 6px;
@@ -2573,7 +2576,7 @@ body {
         </div>
       </div>
 		
-      <div class="coupon-filter-bar">
+      <div class="coupon-filter-bar hidden" id="coupon-filter-bar">
         <div class="coupon-tabs">
           <button type="button" class="coupon-tab-btn active" data-coupon-filter="all" onclick="switchCouponFilter('all', this)">전체 (<span id="tab-cnt-all">0</span>)</button>
           <button type="button" class="coupon-tab-btn" data-coupon-filter="unused" onclick="switchCouponFilter('unused', this)">미사용 (<span id="tab-cnt-unused">0</span>)</button>
@@ -2583,19 +2586,6 @@ body {
 
       <div class="coupon-list" id="coupon-list-container">
         <div class="coupon-empty">쿠폰팩 회차 티켓당 현장예매 3만원권·50%할인권·증빙패스권이 각각 발급되며, 도장 3개당 50% 할인권, 5개당 폴라로이드가 발급됩니다.</div>
-      </div>
-    </div>
-
-      <div class="coupon-filter-bar">
-        <div class="coupon-tabs">
-          <button type="button" class="coupon-tab-btn active" data-coupon-filter="all" onclick="switchCouponFilter('all', this)">전체 (<span id="tab-cnt-all">0</span>)</button>
-          <button type="button" class="coupon-tab-btn" data-coupon-filter="unused" onclick="switchCouponFilter('unused', this)">미사용 (<span id="tab-cnt-unused">0</span>)</button>
-          <button type="button" class="coupon-tab-btn" data-coupon-filter="used" onclick="switchCouponFilter('used', this)">사용완료 (<span id="tab-cnt-used">0</span>)</button>
-        </div>
-      </div>
-
-      <div class="coupon-list" id="coupon-list-container">
-        <div class="coupon-empty">도장 3개당 50% 할인권, 5개당 폴라로이드가 발급되며, 쿠폰팩 회차 티켓당 현장예매 3만원권·50%할인권·증빙패스권이 각각 발급됩니다.</div>
       </div>
     </div>
   
@@ -3237,19 +3227,23 @@ function updateTotalStamps() {
   if (tabUnused) tabUnused.innerText = unusedAll;
   if (tabUsed) tabUsed.innerText = usedAll;
 
+  const filterBar = document.getElementById('coupon-filter-bar');
   const container = document.getElementById('coupon-list-container');
   if (!container) return;
+
+  if (coupons.length === 0) {
+    if (filterBar) filterBar.classList.add('hidden');
+    container.innerHTML = `<div class="coupon-empty">쿠폰팩 회차 티켓당 현장예매 3만원권·50%할인권·증빙패스권이 각각 발급되며, 도장 3개당 50% 할인권, 5개당 폴라로이드가 발급됩니다.</div>`;
+    return;
+  }
+
+  if (filterBar) filterBar.classList.remove('hidden');
 
   const filtered = coupons.filter(c => {
     if (currentCouponFilter === 'unused') return !c.used;
     if (currentCouponFilter === 'used') return c.used;
     return true;
   });
-
-  if (coupons.length === 0) {
-    container.innerHTML = `<div class="coupon-empty">쿠폰팩 회차 티켓당 현장예매 3만원권·50%할인권·증빙패스권이 각각 발급되며, 도장 3개당 50% 할인권, 5개당 폴라로이드가 발급됩니다.</div>`;
-    return;
-  }
 
   if (filtered.length === 0) {
     const emptyMsg = currentCouponFilter === 'unused' ? '사용 가능한 미사용 혜택이 없습니다.' : '사용 완료된 혜택이 없습니다.';
