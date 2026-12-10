@@ -3024,12 +3024,12 @@ function updateTotalStamps() {
   if (totalEl) totalEl.innerText = totalStamps;
   if (seatedEl) {
     seatedEl.innerText = tripleBonusCount > 0
-      ? `${seatedCount} (트리플적립 ${tripleBonusCount}회 포함)`
+      ? `${seatedCount} (트리플적립 포함)`
       : seatedCount;
   }
   if (unstampedEl) {
     unstampedEl.innerText = unstampedTripleBonusCount > 0
-      ? `${unstampedCount} (트리플적립 ${unstampedTripleBonusCount}매 포함)`
+      ? `${unstampedCount} (트리플적립 포함)`
       : unstampedCount;
   }
 
