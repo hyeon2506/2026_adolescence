@@ -2546,20 +2546,30 @@ body {
       </div>
     </div>
 
-    <!-- 도장 혜택 (할인권 & 폴라로이드) 카드 -->
+    <!-- 도장 및 쿠폰팩 혜택 카드 -->
     <div class="role-card reward-role-card">
-      <div class="cgl">REWARD (할인권 · 폴라로이드)</div>
+      <div class="cgl">REWARD (할인권 · 폴라로이드 · 쿠폰팩)</div>
 
       <div class="reward-summary-row">
         <div class="reward-stat-box highlight-pink">
-          <div class="reward-stat-title">50% 할인권 (3개당 1매)</div>
+          <div class="reward-stat-title">50% 할인권 (도장+쿠폰팩)</div>
           <div class="reward-stat-num"><span id="unused-discount-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-discount-count">0</span>매</span></div>
-          <div class="reward-stat-desc" id="next-discount-hint">다음 할인권까지 도장 3개</div>
+          <div class="reward-stat-desc" id="next-discount-hint">다음 도장 할인권까지 3개</div>
         </div>
         <div class="reward-stat-box highlight-cyan">
-          <div class="reward-stat-title">폴라로이드 (추가 +2개 / 5개당 1매)</div>
+          <div class="reward-stat-title">폴라로이드 (도장 5개당 1매)</div>
           <div class="reward-stat-num"><span id="unused-polaroid-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-polaroid-count">0</span>매</span></div>
-          <div class="reward-stat-desc" id="next-polaroid-hint">다음 폴라로이드까지 도장 5개</div>
+          <div class="reward-stat-desc" id="next-polaroid-hint">다음 폴라로이드까지 5개</div>
+        </div>
+        <div class="reward-stat-box">
+          <div class="reward-stat-title">현장예매 3만원권 (쿠폰팩)</div>
+          <div class="reward-stat-num"><span id="unused-onsite30k-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-onsite30k-count">0</span>매</span></div>
+          <div class="reward-stat-desc" id="onsite30k-hint">쿠폰팩 회차 티켓 1매당 1매</div>
+        </div>
+        <div class="reward-stat-box">
+          <div class="reward-stat-title">증빙패스권 (쿠폰팩)</div>
+          <div class="reward-stat-num"><span id="unused-proofpass-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-proofpass-count">0</span>매</span></div>
+          <div class="reward-stat-desc" id="proofpass-hint">쿠폰팩 회차 티켓 1매당 1매</div>
         </div>
       </div>
 
@@ -2572,11 +2582,9 @@ body {
       </div>
 
       <div class="coupon-list" id="coupon-list-container">
-        <div class="coupon-empty">도장을 3개 모으면 50% 할인권이, 추가로 2개(총 5개)를 모으면 폴라로이드 뽑기권이 발급됩니다.</div>
+        <div class="coupon-empty">도장 3개당 50% 할인권, 5개당 폴라로이드가 발급되며, 쿠폰팩 회차 티켓당 현장예매 3만원권·50%할인권·증빙패스권이 각각 발급됩니다.</div>
       </div>
     </div>
-  </div>
-
   
   </div>
 </div><div class="accordion-wrap" style="margin-top: 24px;">
@@ -3008,34 +3016,52 @@ function toggleCouponUsed(couponId) {
   updateTotalStamps();
 }
 
-// 총 도장 갯수 및 할인권/폴라로이드 계산 함수 (3개: 50% 할인권, +2개(5개): 폴라로이드 주기)
+// 총 도장 갯수 및 도장 혜택 + 쿠폰팩 혜택 계산 함수
 function updateTotalStamps() {
-  const seatInputs = document.querySelectorAll('.seat-input');
-  const unstampedInputs = document.querySelectorAll('.unstamped-input');
+  const rows = document.querySelectorAll('.row');
 
   let seatedCount = 0;
-  seatInputs.forEach(input => {
-    if (input.value.trim() !== '') {
-      const row = input.closest('.row');
-      const isTriple = row && row.innerText.includes('트리플적립');
+  let unstampedCount = 0;
+  const couponPackEntries = [];
+
+  rows.forEach((row, rowIndex) => {
+    const dateCell = row.querySelector('.cell.date');
+    const dateCellText = dateCell ? dateCell.innerText : '';
+    const isTriple = dateCellText.includes('트리플적립');
+    const hasCouponPack = dateCellText.includes('쿠폰팩');
+
+    const seatInput = row.querySelector('.seat-input');
+    const unstampedInput = row.querySelector('.unstamped-input');
+
+    const hasSeat = seatInput && seatInput.value.trim() !== '';
+    const unstampedVal = unstampedInput ? parseInt(unstampedInput.value, 10) : 0;
+    const validUnstamped = (!isNaN(unstampedVal) && unstampedVal > 0) ? unstampedVal : 0;
+
+    if (hasSeat) {
       seatedCount += isTriple ? 3 : 1;
     }
-  });
+    if (validUnstamped > 0) {
+      unstampedCount += isTriple ? validUnstamped * 3 : validUnstamped;
+    }
 
-  let unstampedCount = 0;
-  unstampedInputs.forEach(input => {
-    const val = parseInt(input.value, 10);
-    if (!isNaN(val) && val > 0) {
-      const row = input.closest('.row');
-      const isTriple = row && row.innerText.includes('트리플적립');
-      unstampedCount += isTriple ? val * 3 : val;
+    // 쿠폰팩 증정 공연날: 좌석 입력(1장) + 미수표 티켓 수만큼 혜택 세트 발급
+    if (hasCouponPack) {
+      const rowTicketCount = (hasSeat ? 1 : 0) + validUnstamped;
+      const shortDate = dateCellText.split('\n')[0].trim();
+      for (let t = 1; t <= rowTicketCount; t++) {
+        couponPackEntries.push({
+          rowIndex,
+          shortDate,
+          ticketNo: t,
+          totalInRow: rowTicketCount
+        });
+      }
     }
   });
 
   const totalStamps = seatedCount + unstampedCount;
 
   // 5개 주기: 3번째 도장 -> 50% 할인권, 5번째 도장(+2개) -> 폴라로이드
-  // 예: 총 12개 -> 5개 주기 2번(10개 혜택 반영) 후 남은 도장 2개
   const cycles = Math.floor(totalStamps / 5);
   const remainder = totalStamps % 5;
 
@@ -3049,19 +3075,20 @@ function updateTotalStamps() {
   if (unstampedEl) unstampedEl.innerText = unstampedCount;
   if (remainingEl) remainingEl.innerText = remainder;
 
-  const discountTotal = cycles + (remainder >= 3 ? 1 : 0);
+  const stampDiscountTotal = cycles + (remainder >= 3 ? 1 : 0);
   const polaroidTotal = cycles;
 
-  const coupons = [];
-  for (let i = 1; i <= discountTotal; i++) {
+  const stampCoupons = [];
+  for (let i = 1; i <= stampDiscountTotal; i++) {
     const milestone = (i - 1) * 5 + 3;
     const id = `discount-${i}`;
-    coupons.push({
+    stampCoupons.push({
       id,
       type: 'discount',
-      badge: '50% 할인권',
+      badge: '도장 50% 할인권',
       name: `50% 할인권 #${i}`,
       meta: `도장 ${milestone}개 달성 혜택`,
+      sortOrder: milestone * 10 + 1,
       used: !!usedCouponMap[id],
       usedDate: usedCouponDateMap[id] || ''
     });
@@ -3069,26 +3096,71 @@ function updateTotalStamps() {
   for (let i = 1; i <= polaroidTotal; i++) {
     const milestone = i * 5;
     const id = `polaroid-${i}`;
-    coupons.push({
+    stampCoupons.push({
       id,
       type: 'polaroid',
       badge: '폴라로이드',
       name: `폴라로이드 뽑기권 #${i}`,
       meta: `도장 ${milestone}개 달성 혜택`,
+      sortOrder: milestone * 10 + 2,
       used: !!usedCouponMap[id],
       usedDate: usedCouponDateMap[id] || ''
     });
   }
 
-  // 달성 순(도장 개수 순) 정렬
-  coupons.sort((a, b) => {
-    const numA = parseInt(a.meta.replace(/[^0-9]/g, ''), 10);
-    const numB = parseInt(b.meta.replace(/[^0-9]/g, ''), 10);
-    return numA - numB;
+  stampCoupons.sort((a, b) => a.sortOrder - b.sortOrder);
+
+  // 쿠폰팩 혜택: 티켓 갯수별로 현장예매 3만원권, 50%할인권, 증빙패스권 각각 추가
+  const packCoupons = [];
+  couponPackEntries.forEach((entry, idx) => {
+    const packNum = idx + 1;
+    const ticketSuffix = entry.totalInRow > 1 ? ` (${entry.ticketNo}매째)` : '';
+    const sourceLabel = `${entry.shortDate} 쿠폰팩${ticketSuffix}`;
+
+    const packItems = [
+      {
+        id: `pack-onsite30k-${entry.rowIndex}-${entry.ticketNo}`,
+        type: 'onsite30k',
+        badge: '쿠폰팩 · 현장예매',
+        name: `현장예매 3만원권 #${packNum}`,
+        meta: sourceLabel
+      },
+      {
+        id: `pack-discount50-${entry.rowIndex}-${entry.ticketNo}`,
+        type: 'discount',
+        badge: '쿠폰팩 · 50%할인',
+        name: `50%할인권 (쿠폰팩) #${packNum}`,
+        meta: sourceLabel
+      },
+      {
+        id: `pack-proofpass-${entry.rowIndex}-${entry.ticketNo}`,
+        type: 'proofpass',
+        badge: '쿠폰팩 · 증빙패스',
+        name: `증빙패스권 #${packNum}`,
+        meta: sourceLabel
+      }
+    ];
+
+    packItems.forEach(item => {
+      packCoupons.push({
+        ...item,
+        used: !!usedCouponMap[item.id],
+        usedDate: usedCouponDateMap[item.id] || ''
+      });
+    });
   });
 
+  const coupons = [...stampCoupons, ...packCoupons];
+
+  const totalDiscountCount = coupons.filter(c => c.type === 'discount').length;
   const unusedDiscount = coupons.filter(c => c.type === 'discount' && !c.used).length;
   const unusedPolaroid = coupons.filter(c => c.type === 'polaroid' && !c.used).length;
+
+  const totalOnsite30k = coupons.filter(c => c.type === 'onsite30k').length;
+  const unusedOnsite30k = coupons.filter(c => c.type === 'onsite30k' && !c.used).length;
+  const totalProofPass = coupons.filter(c => c.type === 'proofpass').length;
+  const unusedProofPass = coupons.filter(c => c.type === 'proofpass' && !c.used).length;
+
   const unusedAll = coupons.filter(c => !c.used).length;
   const usedAll = coupons.filter(c => c.used).length;
 
@@ -3096,21 +3168,32 @@ function updateTotalStamps() {
   const tDiscEl = document.getElementById('total-discount-count');
   const uPolaEl = document.getElementById('unused-polaroid-count');
   const tPolaEl = document.getElementById('total-polaroid-count');
+  const uOnsiteEl = document.getElementById('unused-onsite30k-count');
+  const tOnsiteEl = document.getElementById('total-onsite30k-count');
+  const uProofEl = document.getElementById('unused-proofpass-count');
+  const tProofEl = document.getElementById('total-proofpass-count');
 
   if (uDiscEl) uDiscEl.innerText = unusedDiscount;
-  if (tDiscEl) tDiscEl.innerText = discountTotal;
+  if (tDiscEl) tDiscEl.innerText = totalDiscountCount;
   if (uPolaEl) uPolaEl.innerText = unusedPolaroid;
   if (tPolaEl) tPolaEl.innerText = polaroidTotal;
+  if (uOnsiteEl) uOnsiteEl.innerText = unusedOnsite30k;
+  if (tOnsiteEl) tOnsiteEl.innerText = totalOnsite30k;
+  if (uProofEl) uProofEl.innerText = unusedProofPass;
+  if (tProofEl) tProofEl.innerText = totalProofPass;
 
-  // 다음 혜택까지 남은 도장 수 안내
   const nextDiscNeed = remainder < 3 ? (3 - remainder) : (8 - remainder);
   const nextPolaNeed = 5 - remainder;
   const nextDiscHint = document.getElementById('next-discount-hint');
   const nextPolaHint = document.getElementById('next-polaroid-hint');
-  if (nextDiscHint) nextDiscHint.innerText = `다음 50% 할인권까지 도장 ${nextDiscNeed}개`;
-  if (nextPolaHint) nextPolaHint.innerText = `다음 폴라로이드까지 도장 ${nextPolaNeed}개`;
+  const onsiteHint = document.getElementById('onsite30k-hint');
+  const proofHint = document.getElementById('proofpass-hint');
 
-  // 탭 카운트 갱신
+  if (nextDiscHint) nextDiscHint.innerText = `다음 도장 할인권까지 ${nextDiscNeed}개 (쿠폰팩 ${couponPackEntries.length}매 포함)`;
+  if (nextPolaHint) nextPolaHint.innerText = `다음 폴라로이드까지 도장 ${nextPolaNeed}개`;
+  if (onsiteHint) onsiteHint.innerText = `쿠폰팩 대상 티켓 ${couponPackEntries.length}매 반영`;
+  if (proofHint) proofHint.innerText = `쿠폰팩 대상 티켓 ${couponPackEntries.length}매 반영`;
+
   const tabAll = document.getElementById('tab-cnt-all');
   const tabUnused = document.getElementById('tab-cnt-unused');
   const tabUsed = document.getElementById('tab-cnt-used');
@@ -3118,7 +3201,6 @@ function updateTotalStamps() {
   if (tabUnused) tabUnused.innerText = unusedAll;
   if (tabUsed) tabUsed.innerText = usedAll;
 
-  // 리스트 렌더링
   const container = document.getElementById('coupon-list-container');
   if (!container) return;
 
@@ -3129,12 +3211,12 @@ function updateTotalStamps() {
   });
 
   if (coupons.length === 0) {
-    container.innerHTML = `<div class="coupon-empty">도장을 3개 모으면 50% 할인권이, 추가로 2개(총 5개)를 모으면 폴라로이드 뽑기권이 발급됩니다.</div>`;
+    container.innerHTML = `<div class="coupon-empty">도장 3개당 50% 할인권, 5개당 폴라로이드가 발급되며, 쿠폰팩 회차 티켓당 현장예매 3만원권·50%할인권·증빙패스권이 각각 발급됩니다.</div>`;
     return;
   }
 
   if (filtered.length === 0) {
-    const emptyMsg = currentCouponFilter === 'unused' ? '사용 가능한 미사용 할인권이 없습니다.' : '사용 완료된 할인권이 없습니다.';
+    const emptyMsg = currentCouponFilter === 'unused' ? '사용 가능한 미사용 혜택이 없습니다.' : '사용 완료된 혜택이 없습니다.';
     container.innerHTML = `<div class="coupon-empty">${emptyMsg}</div>`;
     return;
   }
