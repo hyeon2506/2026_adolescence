@@ -2862,7 +2862,7 @@ function updateTotalStamps() {
       unstampedCount += isTriple ? validUnstamped * 3 : validUnstamped;
     }
 
-    if (hasCouponPack) {
+if (hasCouponPack) {
   const rowTicketCount = (hasSeat ? 1 : 0) + validUnstamped;
   const rawFirstLine = dateCellText.split('\n')[0].trim();
   const shortDate = rawFirstLine.replace(/\/?미공개\s*엽서/g, '').trim();
