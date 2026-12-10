@@ -2551,6 +2551,16 @@ body {
       <div class="cgl">REWARD (쿠폰팩 · 할인권 · 폴라로이드)</div>
 
       <div class="reward-summary-row">
+        <div class="reward-stat-box highlight-pink">
+          <div class="reward-stat-title">50% 할인권 (도장+쿠폰팩)</div>
+          <div class="reward-stat-num"><span id="unused-discount-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-discount-count">0</span>매</span></div>
+          <div class="reward-stat-desc" id="next-discount-hint">다음 도장 할인권까지 3개</div>
+        </div>
+        <div class="reward-stat-box highlight-cyan">
+          <div class="reward-stat-title">폴라로이드 (도장 5개당 1매)</div>
+          <div class="reward-stat-num"><span id="unused-polaroid-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-polaroid-count">0</span>매</span></div>
+          <div class="reward-stat-desc" id="next-polaroid-hint">다음 폴라로이드까지 5개</div>
+        </div>
         <div class="reward-stat-box">
           <div class="reward-stat-title">현장예매 3만원권 (쿠폰팩)</div>
           <div class="reward-stat-num"><span id="unused-onsite30k-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-onsite30k-count">0</span>매</span></div>
@@ -2561,18 +2571,8 @@ body {
           <div class="reward-stat-num"><span id="unused-proofpass-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-proofpass-count">0</span>매</span></div>
           <div class="reward-stat-desc" id="proofpass-hint">쿠폰팩 회차 티켓 1매당 1매</div>
         </div>
-        <div class="reward-stat-box highlight-pink">
-          <div class="reward-stat-title">50% 할인권 (쿠폰팩+도장)</div>
-          <div class="reward-stat-num"><span id="unused-discount-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-discount-count">0</span>매</span></div>
-          <div class="reward-stat-desc" id="next-discount-hint">다음 도장 할인권까지 3개</div>
-        </div>
-        <div class="reward-stat-box highlight-cyan">
-          <div class="reward-stat-title">폴라로이드 (도장 5개당 1매)</div>
-          <div class="reward-stat-num"><span id="unused-polaroid-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-polaroid-count">0</span>매</span></div>
-          <div class="reward-stat-desc" id="next-polaroid-hint">다음 폴라로이드까지 5개</div>
-        </div>
       </div>
-
+		
       <div class="coupon-filter-bar">
         <div class="coupon-tabs">
           <button type="button" class="coupon-tab-btn active" data-coupon-filter="all" onclick="switchCouponFilter('all', this)">전체 (<span id="tab-cnt-all">0</span>)</button>
@@ -3163,22 +3163,30 @@ function updateTotalStamps() {
     });
   });
 
-  const typeOrder = {
-    discount: 1,
-    polaroid: 2,
-    onsite30k: 3,
-    proofpass: 4
+  const listOrder = {
+    onsite30k: 1,
+    proofpass: 2,
+    packDiscount: 3,
+    stampDiscount: 4,
+    polaroid: 5
+  };
+
+  const getListOrderKey = (c) => {
+    if (c.type === 'discount') {
+      return c.id.startsWith('pack-') ? 'packDiscount' : 'stampDiscount';
+    }
+    return c.type;
   };
 
   const coupons = [...packCoupons, ...stampCoupons].sort((a, b) => {
-    const orderDiff = (typeOrder[a.type] ?? 99) - (typeOrder[b.type] ?? 99);
-    if (orderDiff !== 0) return orderDiff;
+    const orderA = listOrder[getListOrderKey(a)] ?? 99;
+    const orderB = listOrder[getListOrderKey(b)] ?? 99;
+    if (orderA !== orderB) return orderA - orderB;
     if (a.sortOrder !== undefined && b.sortOrder !== undefined) {
       return a.sortOrder - b.sortOrder;
     }
     return 0;
   });
-
 	
   const totalDiscountCount = coupons.filter(c => c.type === 'discount').length;
   const unusedDiscount = coupons.filter(c => c.type === 'discount' && !c.used).length;
