@@ -2863,18 +2863,18 @@ function updateTotalStamps() {
     }
 
     if (hasCouponPack) {
-      const rowTicketCount = (hasSeat ? 1 : 0) + validUnstamped;
-      const shortDate = dateCellText.split('\n')[0].trim();
-      for (let t = 1; t <= rowTicketCount; t++) {
-        couponPackEntries.push({
-          rowIndex,
-          shortDate,
-          ticketNo: t,
-          totalInRow: rowTicketCount
-        });
-      }
-    }
-  });
+  const rowTicketCount = (hasSeat ? 1 : 0) + validUnstamped;
+  const rawFirstLine = dateCellText.split('\n')[0].trim();
+  const shortDate = rawFirstLine.replace(/\/?미공개\s*엽서/g, '').trim();
+  for (let t = 1; t <= rowTicketCount; t++) {
+    couponPackEntries.push({
+      rowIndex,
+      shortDate,
+      ticketNo: t,
+      totalInRow: rowTicketCount
+    });
+  }
+}
 
   const totalStamps = seatedCount + unstampedCount;
   const cycles = Math.floor(totalStamps / 5);
