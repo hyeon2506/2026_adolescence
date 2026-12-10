@@ -3189,10 +3189,10 @@ function updateTotalStamps() {
   const onsiteHint = document.getElementById('onsite30k-hint');
   const proofHint = document.getElementById('proofpass-hint');
 
-  if (nextDiscHint) nextDiscHint.innerText = `다음 도장 할인권까지 ${nextDiscNeed}개 (쿠폰팩 ${couponPackEntries.length}매 포함)`;
+  if (nextDiscHint) nextDiscHint.innerText = `다음 할인권까지 도장 ${nextDiscNeed}개`;
   if (nextPolaHint) nextPolaHint.innerText = `다음 폴라로이드까지 도장 ${nextPolaNeed}개`;
-  if (onsiteHint) onsiteHint.innerText = `쿠폰팩 대상 티켓 ${couponPackEntries.length}매 반영`;
-  if (proofHint) proofHint.innerText = `쿠폰팩 대상 티켓 ${couponPackEntries.length}매 반영`;
+  if (onsiteHint) onsiteHint.innerText = ` `;
+  if (proofHint) proofHint.innerText = ` `;
 
   const tabAll = document.getElementById('tab-cnt-all');
   const tabUnused = document.getElementById('tab-cnt-unused');
