@@ -2548,19 +2548,9 @@ body {
 
     <!-- 도장 및 쿠폰팩 혜택 카드 -->
     <div class="role-card reward-role-card">
-      <div class="cgl">REWARD (할인권 · 폴라로이드 · 쿠폰팩)</div>
+      <div class="cgl">REWARD (쿠폰팩 · 할인권 · 폴라로이드)</div>
 
       <div class="reward-summary-row">
-        <div class="reward-stat-box highlight-pink">
-          <div class="reward-stat-title">50% 할인권 (도장+쿠폰팩)</div>
-          <div class="reward-stat-num"><span id="unused-discount-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-discount-count">0</span>매</span></div>
-          <div class="reward-stat-desc" id="next-discount-hint">다음 도장 할인권까지 3개</div>
-        </div>
-        <div class="reward-stat-box highlight-cyan">
-          <div class="reward-stat-title">폴라로이드 (도장 5개당 1매)</div>
-          <div class="reward-stat-num"><span id="unused-polaroid-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-polaroid-count">0</span>매</span></div>
-          <div class="reward-stat-desc" id="next-polaroid-hint">다음 폴라로이드까지 5개</div>
-        </div>
         <div class="reward-stat-box">
           <div class="reward-stat-title">현장예매 3만원권 (쿠폰팩)</div>
           <div class="reward-stat-num"><span id="unused-onsite30k-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-onsite30k-count">0</span>매</span></div>
@@ -2571,7 +2561,30 @@ body {
           <div class="reward-stat-num"><span id="unused-proofpass-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-proofpass-count">0</span>매</span></div>
           <div class="reward-stat-desc" id="proofpass-hint">쿠폰팩 회차 티켓 1매당 1매</div>
         </div>
+        <div class="reward-stat-box highlight-pink">
+          <div class="reward-stat-title">50% 할인권 (쿠폰팩+도장)</div>
+          <div class="reward-stat-num"><span id="unused-discount-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-discount-count">0</span>매</span></div>
+          <div class="reward-stat-desc" id="next-discount-hint">다음 도장 할인권까지 3개</div>
+        </div>
+        <div class="reward-stat-box highlight-cyan">
+          <div class="reward-stat-title">폴라로이드 (도장 5개당 1매)</div>
+          <div class="reward-stat-num"><span id="unused-polaroid-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-polaroid-count">0</span>매</span></div>
+          <div class="reward-stat-desc" id="next-polaroid-hint">다음 폴라로이드까지 5개</div>
+        </div>
       </div>
+
+      <div class="coupon-filter-bar">
+        <div class="coupon-tabs">
+          <button type="button" class="coupon-tab-btn active" data-coupon-filter="all" onclick="switchCouponFilter('all', this)">전체 (<span id="tab-cnt-all">0</span>)</button>
+          <button type="button" class="coupon-tab-btn" data-coupon-filter="unused" onclick="switchCouponFilter('unused', this)">미사용 (<span id="tab-cnt-unused">0</span>)</button>
+          <button type="button" class="coupon-tab-btn" data-coupon-filter="used" onclick="switchCouponFilter('used', this)">사용완료 (<span id="tab-cnt-used">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="coupon-list" id="coupon-list-container">
+        <div class="coupon-empty">쿠폰팩 회차 티켓당 현장예매 3만원권·50%할인권·증빙패스권이 각각 발급되며, 도장 3개당 50% 할인권, 5개당 폴라로이드가 발급됩니다.</div>
+      </div>
+    </div>
 
       <div class="coupon-filter-bar">
         <div class="coupon-tabs">
@@ -3150,7 +3163,7 @@ function updateTotalStamps() {
     });
   });
 
-  const coupons = [...stampCoupons, ...packCoupons];
+  const coupons = [...packCoupons, ...stampCoupons];
 
   const totalDiscountCount = coupons.filter(c => c.type === 'discount').length;
   const unusedDiscount = coupons.filter(c => c.type === 'discount' && !c.used).length;
@@ -3211,7 +3224,7 @@ function updateTotalStamps() {
   });
 
   if (coupons.length === 0) {
-    container.innerHTML = `<div class="coupon-empty">도장 3개당 50% 할인권, 5개당 폴라로이드가 발급되며, 쿠폰팩 회차 티켓당 현장예매 3만원권·50%할인권·증빙패스권이 각각 발급됩니다.</div>`;
+    container.innerHTML = `<div class="coupon-empty">쿠폰팩 회차 티켓당 현장예매 3만원권·50%할인권·증빙패스권이 각각 발급되며, 도장 3개당 50% 할인권, 5개당 폴라로이드가 발급됩니다.</div>`;
     return;
   }
 
