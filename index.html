@@ -3163,8 +3163,23 @@ function updateTotalStamps() {
     });
   });
 
-  const coupons = [...packCoupons, ...stampCoupons];
+  const typeOrder = {
+    discount: 1,
+    polaroid: 2,
+    onsite30k: 3,
+    proofpass: 4
+  };
 
+  const coupons = [...packCoupons, ...stampCoupons].sort((a, b) => {
+    const orderDiff = (typeOrder[a.type] ?? 99) - (typeOrder[b.type] ?? 99);
+    if (orderDiff !== 0) return orderDiff;
+    if (a.sortOrder !== undefined && b.sortOrder !== undefined) {
+      return a.sortOrder - b.sortOrder;
+    }
+    return 0;
+  });
+
+	
   const totalDiscountCount = coupons.filter(c => c.type === 'discount').length;
   const unusedDiscount = coupons.filter(c => c.type === 'discount' && !c.used).length;
   const unusedPolaroid = coupons.filter(c => c.type === 'polaroid' && !c.used).length;
