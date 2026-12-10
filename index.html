@@ -2524,7 +2524,7 @@ body {
 
     <!-- 도장 혜택 (할인권 & 폴라로이드) 카드 -->
     <div class="role-card reward-role-card">
-      <div class="cgl">REWARD (할인권 · 폴라로이드)</div>
+      <div class="cgl">COUPON &amp; REWARD (할인권 · 폴라로이드)</div>
 
       <div class="reward-summary-row">
         <div class="reward-stat-box highlight-pink">
@@ -2533,7 +2533,7 @@ body {
           <div class="reward-stat-desc" id="next-discount-hint">다음 할인권까지 도장 3개</div>
         </div>
         <div class="reward-stat-box highlight-cyan">
-          <div class="reward-stat-title">폴라로이드 (5개당 1매)</div>
+          <div class="reward-stat-title">폴라로이드 (추가 +2개 / 5개당 1매)</div>
           <div class="reward-stat-num"><span id="unused-polaroid-count">0</span>매 <span style="font-size:12px; font-weight:500; color:var(--text-muted);">/ 총 <span id="total-polaroid-count">0</span>매</span></div>
           <div class="reward-stat-desc" id="next-polaroid-hint">다음 폴라로이드까지 도장 5개</div>
         </div>
@@ -2545,10 +2545,11 @@ body {
           <button type="button" class="coupon-tab-btn" data-coupon-filter="unused" onclick="switchCouponFilter('unused', this)">미사용 (<span id="tab-cnt-unused">0</span>)</button>
           <button type="button" class="coupon-tab-btn" data-coupon-filter="used" onclick="switchCouponFilter('used', this)">사용완료 (<span id="tab-cnt-used">0</span>)</button>
         </div>
+        <div class="coupon-rule-hint">※ 3개(50% 할인권) → +2개(폴라로이드) 반복 적립</div>
       </div>
 
       <div class="coupon-list" id="coupon-list-container">
-        <div class="coupon-empty">도장을 3개 모으면 50% 할인권이, 추가로 2개(총 5개)를 모으면 폴라로이드가 발급됩니다.</div>
+        <div class="coupon-empty">도장을 3개 모으면 50% 할인권이, 추가로 2개(총 5개)를 모으면 폴라로이드 뽑기권이 발급됩니다.</div>
       </div>
     </div>
   </div>
@@ -2984,17 +2985,33 @@ function updateTotalStamps() {
   const unstampedInputs = document.querySelectorAll('.unstamped-input');
 
   let seatedCount = 0;
+  let tripleBonusCount = 0;
   seatInputs.forEach(input => {
     if (input.value.trim() !== '') {
-      seatedCount += 1;
+      const row = input.closest('.row');
+      const isTriple = row && row.innerText.includes('트리플적립');
+      if (isTriple) {
+        seatedCount += 3;
+        tripleBonusCount += 1;
+      } else {
+        seatedCount += 1;
+      }
     }
   });
 
   let unstampedCount = 0;
+  let unstampedTripleBonusCount = 0;
   unstampedInputs.forEach(input => {
     const val = parseInt(input.value, 10);
     if (!isNaN(val) && val > 0) {
-      unstampedCount += val;
+      const row = input.closest('.row');
+      const isTriple = row && row.innerText.includes('트리플적립');
+      if (isTriple) {
+        unstampedCount += val * 3;
+        unstampedTripleBonusCount += val;
+      } else {
+        unstampedCount += val;
+      }
     }
   });
 
@@ -3005,8 +3022,16 @@ function updateTotalStamps() {
   const unstampedEl = document.getElementById('unstamped-stamp-count');
 
   if (totalEl) totalEl.innerText = totalStamps;
-  if (seatedEl) seatedEl.innerText = seatedCount;
-  if (unstampedEl) unstampedEl.innerText = unstampedCount;
+  if (seatedEl) {
+    seatedEl.innerText = tripleBonusCount > 0
+      ? `${seatedCount} (트리플적립 ${tripleBonusCount}회 포함)`
+      : seatedCount;
+  }
+  if (unstampedEl) {
+    unstampedEl.innerText = unstampedTripleBonusCount > 0
+      ? `${unstampedCount} (트리플적립 ${unstampedTripleBonusCount}매 포함)`
+      : unstampedCount;
+  }
 
   // 5개 주기: 3번째 도장 -> 50% 할인권, 5번째 도장(+2개) -> 폴라로이드
   const cycles = Math.floor(totalStamps / 5);
