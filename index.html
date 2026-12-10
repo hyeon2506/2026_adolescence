@@ -995,6 +995,22 @@ body {
   background: rgba(255, 255, 255, 0.18);
   color: #ffffff;
 }
+.coupon-used-date-input {
+  margin-top: 6px;
+  width: 100%;
+  max-width: 150px;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--aurora-cyan);
+}
+.coupon-used-date-input:focus {
+  outline: none;
+  border-color: var(--aurora-pink);
+  box-shadow: 0 0 6px rgba(255, 126, 189, 0.35);
+}
 
 </style>
 </head>
@@ -2964,7 +2980,13 @@ function updateCastingCounts() {
 
 // 할인권 및 폴라로이드 상태 관리
 let usedCouponMap = {};
+let usedCouponDateMap = {};
 let currentCouponFilter = 'all';
+
+function updateCouponUsedDate(couponId, dateVal) {
+  usedCouponDateMap[couponId] = dateVal;
+  autoSaveData();
+}
 
 function switchCouponFilter(filterType, btnEl) {
   currentCouponFilter = filterType;
@@ -3033,7 +3055,8 @@ function updateTotalStamps() {
       badge: '50% 할인권',
       name: `50% 할인권 #${i}`,
       meta: `도장 ${milestone}개 달성 혜택`,
-      used: !!usedCouponMap[id]
+      used: !!usedCouponMap[id],
+      usedDate: usedCouponDateMap[id] || ''
     });
   }
   for (let i = 1; i <= polaroidTotal; i++) {
@@ -3045,7 +3068,8 @@ function updateTotalStamps() {
       badge: '폴라로이드',
       name: `폴라로이드 뽑기권 #${i}`,
       meta: `도장 ${milestone}개 달성 혜택`,
-      used: !!usedCouponMap[id]
+      used: !!usedCouponMap[id],
+      usedDate: usedCouponDateMap[id] || ''
     });
   }
 
@@ -3114,6 +3138,7 @@ function updateTotalStamps() {
         <span class="coupon-badge">${c.badge}</span>
         <div class="coupon-name">${c.name}</div>
         <div class="coupon-meta">${c.meta} · ${c.used ? '사용완료' : '사용가능'}</div>
+        <input type="text" class="coupon-used-date-input" placeholder="사용일 (예: 12/15)" value="${(c.usedDate || '').replace(/"/g, '&quot;')}" oninput="updateCouponUsedDate('${c.id}', this.value)">
       </div>
       <button type="button" class="coupon-use-btn" onclick="toggleCouponUsed('${c.id}')">
         ${c.used ? '사용취소' : '사용하기'}
@@ -3130,7 +3155,8 @@ function autoSaveData() {
   const backupPayload = {
     seats: Array.from(inputs).map(input => input.value),
     unstamped: Array.from(unstampedInputs).map(input => input.value),
-    usedCoupons: usedCouponMap
+    usedCoupons: usedCouponMap,
+    usedCouponDates: usedCouponDateMap
   };
   localStorage.setItem('puberty_seat_backup_v3', JSON.stringify(backupPayload));
 }
@@ -3164,6 +3190,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (parsed.usedCoupons && typeof parsed.usedCoupons === 'object') {
           usedCouponMap = parsed.usedCoupons;
+        }
+        if (parsed.usedCouponDates && typeof parsed.usedCouponDates === 'object') {
+          usedCouponDateMap = parsed.usedCouponDates;
         }
       } else if (Array.isArray(parsed)) {
         inputs.forEach((input, index) => {
@@ -3256,6 +3285,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
               }
               usedCouponMap = (fileData.usedCoupons && typeof fileData.usedCoupons === 'object') ? fileData.usedCoupons : {};
+              usedCouponDateMap = (fileData.usedCouponDates && typeof fileData.usedCouponDates === 'object') ? fileData.usedCouponDates : {};
             } else if (Array.isArray(fileData) && typeof fileData[0] === 'object' && fileData[0] !== null) {
               fileData.forEach(item => {
                 if (item.index !== undefined && inputs[item.index] !== undefined) {
