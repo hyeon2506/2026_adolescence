@@ -1056,7 +1056,8 @@ body {
     
     <div class="sub-toolbar">
       <div class="month-tabs">
-        <button class="month-tab active" data-month-tab="all" onclick="switchMonthTab('all', this)">전체 기간</button>
+        <button class="month-tab" data-month-tab="watched" onclick="switchMonthTab('watched', this)">관극일자</button>
+		<button class="month-tab active" data-month-tab="all" onclick="switchMonthTab('all', this)">전체 기간</button>
         <button class="month-tab" data-month-tab="2026-11" onclick="switchMonthTab('2026-11', this)">2026년 11월</button>
         <button class="month-tab" data-month-tab="2026-12" onclick="switchMonthTab('2026-12', this)">2026년 12월</button>
         <button class="month-tab" data-month-tab="2027-01" onclick="switchMonthTab('2027-01', this)">2027년 1월</button>
@@ -3147,6 +3148,7 @@ document.addEventListener('DOMContentLoaded', () => {
       updateAllSeats();
       updateCastingCounts();
       updateTotalStamps();
+      refreshScheduleVisibility();
     });
   });
 
@@ -3325,7 +3327,7 @@ function refreshScheduleVisibility() {
       else arrow.classList.remove('rotated');
     }
 
-    if (currentMonthTab !== 'all' && m !== currentMonthTab) {
+    if (currentMonthTab !== 'all' && currentMonthTab !== 'watched' && m !== currentMonthTab) {
       div.classList.add('month-tab-hidden');
     } else {
       div.classList.remove('month-tab-hidden');
@@ -3337,14 +3339,21 @@ function refreshScheduleVisibility() {
 
   rows.forEach(row => {
     const m = row.getAttribute('data-month');
+    const seatInput = row.querySelector('.seat-input');
+    const hasSeat = !!(seatInput && seatInput.value.trim() !== '');
+
+    const matchesMonthTab =
+      currentMonthTab === 'all' ||
+      (currentMonthTab === 'watched' ? hasSeat : m === currentMonthTab);
+
     if (monthTotalCounts[m] !== undefined) {
       monthTotalCounts[m]++;
-      if (!row.classList.contains('hidden')) {
+      if (!row.classList.contains('hidden') && matchesMonthTab) {
         monthVisibleCounts[m]++;
       }
     }
 
-    if (currentMonthTab !== 'all' && m !== currentMonthTab) {
+    if (!matchesMonthTab) {
       row.classList.add('month-tab-hidden');
     } else {
       row.classList.remove('month-tab-hidden');
